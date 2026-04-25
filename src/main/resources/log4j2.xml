@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="info" verbose="true" dest="err" name="VmhDemoLogProperties">
+    <Properties>
+        <Property name="logsDir">logs</Property>
+        <Property name="baseFilename">${logsDir}/$${sys:processName}_$${sys:instanceNumber}.log</Property>
+        <Property name="pattern">%d{DEFAULT} [%t] %-5level %logger{1.} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{1.} - %msg%n"/>
+        </Console>
+        <Routing name="ConsoleRouter">
+            <Routes pattern="true">
+                <Route ref="Console" key="true"/>
+            </Routes>
+        </Routing>
+        <RollingFile name="RollingFile" fileName="${baseFilename}" filePattern="${baseFilename}.%02i"
+                     immediateFlush="true" append="true">
+            <PatternLayout pattern="${pattern}"/>
+            <Policies>
+                <OnStartupTriggeringPolicy minSize="0"/>
+                <SizeBasedTriggeringPolicy size="100 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="99"/>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <logger name="org.apache.kafka.clients.consumer.ConsumerConfig" level="OFF"/>
+        <logger name="org.apache.kafka.clients.producer.ProducerConfig" level="OFF"/>
+        <Logger name="com.vito.se" level="info"/>
+        <Logger name="RD" level="info"/>            <!-- SE_SETTLEMENT -->
+        <Logger name="RD.message" level="info"/>    <!-- SE_SETTLEMENT messages -->
+        <Logger name="SM" level="info"/>            <!-- SE_MATCHING -->
+        <Logger name="SM.message" level="info"/>    <!-- SE_MATCHING messages -->
+        <Logger name="SR" level="info"/>            <!-- SE_RDM -->
+        <Logger name="SR.message" level="info"/>    <!-- SE_RDM messages -->
+        <Logger name="SD" level="info"/>            <!-- SE_DATASTORE -->
+        <Logger name="SD.message" level="info"/>    <!-- SE_DATASTORE messages -->
+        <Root level="info">
+            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="ConsoleRouter"/>
+        </Root>
+    </Loggers>
+</Configuration>
