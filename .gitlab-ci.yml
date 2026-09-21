@@ -13,8 +13,6 @@ cache:
 build:
   image: maven:3.9.9-eclipse-temurin-21-alpine
   stage: build
-  before_script:
-    - keytool -import -noprompt -trustcacerts -alias gitlab.156 -file /etc/gitlab-runner/certs/10.197.200.156.crt -keystore $JAVA_HOME/lib/security/cacerts -storepass changeit
   script:
     - mvn $MAVEN_CLI_OPTS clean install -Pprod
   artifacts:
