@@ -1,5 +1,13 @@
 <settings>
+
     <servers>
+
+        <server>
+            <id>nexus-public</id>
+            <username>admin</username>
+            <password>admin123</password>
+        </server>
+
         <server>
             <id>nexus-releases</id>
             <username>admin</username>
@@ -11,5 +19,7 @@
             <username>admin</username>
             <password>admin123</password>
         </server>
+
     </servers>
+
 </settings>
