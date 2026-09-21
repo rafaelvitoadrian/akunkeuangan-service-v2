@@ -101,8 +101,9 @@ public class ExecutingContext implements Cloneable {
     }
 
     public ExecutingUser runningAs() {
-        return null;
+        return this.isRunningAsSystem() ? null : this.user.clone();
     }
+
 
     public Optional<ExecutingUser> executingUser() {
         return this.isRunningAsSystem() ? Optional.empty() : Optional.ofNullable(this.user.clone());

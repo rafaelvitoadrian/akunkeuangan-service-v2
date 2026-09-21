@@ -1,11 +1,13 @@
-package com.vito.akunkeuangan.service.audit;
+package com.vito.akunkeuangan.controller;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.vito.akunkeuangan.audit.model.EventEntry;
 import com.vito.akunkeuangan.audit.model.EventEntrySearch;
 import com.vito.akunkeuangan.audit.model.EventSearch;
+import com.vito.akunkeuangan.model.business.BusinessIdentifiers;
 import com.vito.akunkeuangan.persistence.audit.AuditLogService;
+import com.vito.akunkeuangan.server.context.ExecutingContext;
 import com.vito.akunkeuangan.util.gson.LocalDateTimeSerializer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -18,6 +20,9 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @RestController
@@ -29,13 +34,9 @@ public class AuditController {
     public AuditController(AuditLogService auditLogService) {
         this.auditLogService = auditLogService;
     }
-//    private final DataHistoryAuthenticator dataHistoryAuthenticator;
 
     @GetMapping("/evententries")
-//    @Audit(useParameters = true, category = AuditCategory.DETAILS)
     public ResponseEntity<String> fetchEventEntries(
-            HttpServletRequest req,
-            HttpServletResponse response,
             @RequestParam("eventId") String eventId
     ) {
 
@@ -44,7 +45,6 @@ public class AuditController {
         EventEntrySearch eventEntrySearch = EventEntrySearch.builder()
                 .eventID(eventId)
                 .byEvent(EventSearch.builder()
-                        .participant(participantMainIdToUse)
                         .build())
                 .build();
 
@@ -70,4 +70,28 @@ public class AuditController {
     private String resolveParticipantMainId(String input) {
         return input != null ? input : "DEFAULT_PARTICIPANT";
     }
+
+//    private String resolveParticipantMainId(String participantMainId) {
+//        if (!ExecutingContext.get().isRunningAsSystem() && !ExecutingContext.get().runningAs().effectiveStakeholder().isCsd()) {
+//            String currentUserParticipantMainId = BusinessIdentifiers.valueOf(ExecutingContext.get().runningAs().effectiveStakeholder());
+//            if (participantMainId != null && !participantMainId.equals(currentUserParticipantMainId)) {
+//                this.xcsdLogger.eventWarn("Non CSD user trying to view audit trail from other then themselves.", currentUserParticipantMainId);
+//            }
+//
+//            return currentUserParticipantMainId;
+//        } else {
+//            return participantMainId;
+//        }
+//    }
+
+    private LocalDateTime toLocalDateTime(String date) {
+        if (null == date) {
+            return null;
+        } else {
+            ZonedDateTime zonedDateTime = ZonedDateTime.parse(date, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+            zonedDateTime = zonedDateTime.withZoneSameInstant(ZoneId.systemDefault());
+            return zonedDateTime.toLocalDateTime();
+        }
+    }
+
 }

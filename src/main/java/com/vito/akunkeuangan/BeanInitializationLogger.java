@@ -21,7 +21,7 @@ public class BeanInitializationLogger implements BeanPostProcessor {
     public Object postProcessAfterInitialization(Object bean, String beanName) {
         long time = System.currentTimeMillis() - startTime.get(beanName);
         if (time > 100) { // threshold
-            System.out.println("Bean " + beanName + " init time: " + time + " ms");
+//            System.out.println("Bean " + beanName + " init time: " + time + " ms");
         }
         return bean;
     }
