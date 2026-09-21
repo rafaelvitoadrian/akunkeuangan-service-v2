@@ -1,0 +1,44 @@
+stages:
+  - build
+  - publish
+
+variables:
+  MAVEN_CLI_OPTS: "-s ci_settings.xml --batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository/
+
+build:
+  image: maven:3.9.9-eclipse-temurin-21-alpine
+  stage: build
+  before_script:
+    - keytool -import -noprompt -trustcacerts -alias gitlab.156 -file /etc/gitlab-runner/certs/10.197.200.156.crt -keystore $JAVA_HOME/lib/security/cacerts -storepass changeit
+  script:
+    - mvn $MAVEN_CLI_OPTS clean install -Pprod
+  artifacts:
+    paths:
+      - .env
+      - target/*.jar
+
+publish:
+  image: docker:28.5.1-cli
+  stage: publish
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: "/certs"
+  services:
+    - docker:28.5.1-dind
+  script:
+    - VERSION_NUMBER=v$(sed -n '/VERSION=/p' .env | sed s/VERSION=//g)
+    - IMAGE_TAG_VERSION="$CI_REGISTRY_IMAGE:$VERSION_NUMBER"
+    - IMAGE_TAG_LATEST="$CI_REGISTRY_IMAGE:latest"
+    - echo "$IMAGE_TAG_VERSION"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - docker build --build-arg TZ=Asia/Jakarta -t $IMAGE_TAG_VERSION -t $IMAGE_TAG_LATEST -f Dockerfile-ci .
+    - docker push $IMAGE_TAG_VERSION
+    - docker push $IMAGE_TAG_LATEST
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
