@@ -16,6 +16,23 @@
 		<java.version>11</java.version>
 	</properties>
 
+    <!-- Nexus -->
+    <distributionManagement>
+
+        <repository>
+            <id>nexus-releases</id>
+            <name>Nexus Releases</name>
+            <url>https://57d6-118-136-66-126.ngrok-free.app/repository/maven-releases/</url>
+        </repository>
+
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>Nexus Snapshots</name>
+            <url>https://57d6-118-136-66-126.ngrok-free.app/repository/maven-snapshots/</url>
+        </snapshotRepository>
+
+    </distributionManagement>
+
 	<dependencies>
 
 		<dependency>
