@@ -14,7 +14,7 @@ build:
   image: maven:3.9.9-eclipse-temurin-21-alpine
   stage: build
   script:
-    - mvn $MAVEN_CLI_OPTS clean install -Pprod
+    - mvn clean install -Pprod
   artifacts:
     paths:
       - .env
