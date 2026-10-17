@@ -39,6 +39,9 @@ public class ExecutingUser implements Cloneable{
             return new ExecutingUser(this.authenticatedUser, this.locale, this.anonymous);
         }
     }
+    public Locale effectiveLocale() {
+        return (Locale)this.locale.orElse(DEFAULT_LOCALE);
+    }
     public Optional<Locale> getLocale() {
         return locale;
     }

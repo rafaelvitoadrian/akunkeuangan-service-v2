@@ -5,6 +5,8 @@ import com.vito.akunkeuangan.jpa.system.EntityObject;
 import com.vito.akunkeuangan.jpa.system.LifecycleEntityPO;
 import com.vito.akunkeuangan.jpa.DynamicPersister;
 import com.vito.akunkeuangan.jpa.JPALifecycleEntityPersister;
+import com.vito.akunkeuangan.jpa.user.UserPO;
+import com.vito.akunkeuangan.model.common.entityproperties.EntityPropertiesSection;
 import com.vito.akunkeuangan.model.system.ActivationType;
 import com.vito.akunkeuangan.model.system.IGetLifecycleEntity;
 import com.vito.akunkeuangan.model.system.LifecycleEntity;
@@ -70,27 +72,30 @@ public class LifecycleEntityConverter {
         return activationType == null ? null : (ActivationTypePO)this.dynamicPersister.findByPrimaryKey(ActivationTypePO.class, activationType.getIdentActivationType());
     }
 
-//    public EntityPropertiesSection toProperties(LifecycleEntity lifecycleEntity) {
-//        return (new EntityPropertiesSection("Revision")).add("Activation type", lifecycleEntity.getActivationType().getTypeName()).add("Revision state", lifecycleEntity.getRevisionState() != null ? lifecycleEntity.getRevisionState().getName() : "").addLocalDateTime("Effective from", lifecycleEntity.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", lifecycleEntity.getRevisionEffectiveTo(), true).add("Last update user", lifecycleEntity.getLastUpdateUser() != null ? lifecycleEntity.getLastUpdateUser().getFullName() : "").addLocalDateTime("Last update time", lifecycleEntity.getLastUpdateTime(), true);
-//    }
+    public EntityPropertiesSection toProperties(LifecycleEntity lifecycleEntity) {
+        return (new EntityPropertiesSection("Revision")).add("Activation type",
+                lifecycleEntity.getActivationType().getTypeName()).add("Revision state",
+                lifecycleEntity.getRevisionState() != null ? lifecycleEntity.getRevisionState().getName() : "").addLocalDateTime("Effective from", lifecycleEntity.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", lifecycleEntity.getRevisionEffectiveTo(), true).add("Last update user", lifecycleEntity.getLastUpdateUser() != null ? lifecycleEntity.getLastUpdateUser().getName() : "").addLocalDateTime("Last update time", lifecycleEntity.getLastUpdateTime(), true);
+    }
 //
-//    public EntityPropertiesSection toProperties(LifecycleEntityPO po) {
-//        return (new EntityPropertiesSection("Revision")).add("Activation type", po.getActivationType() != null ? po.getActivationType().getTypeName() : "").add("Revision state", po.getRevisionState() != null ? po.getRevisionState().getName() : "").addLocalDateTime("Effective from", po.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", po.getRevisionEffectiveTo(), true).add("Last update user", this.resolveUserName(po.getLastUpdateUserIdent())).addLocalDateTime("Last update time", po.getLastUpdateTime(), true);
-//    }
+    public EntityPropertiesSection toProperties(LifecycleEntityPO po) {
+        return (new EntityPropertiesSection("Revision")).add("Activation type", po.getActivationType() != null ? po.getActivationType().getTypeName() : "").add("Revision state", po.getRevisionState() != null ? po.getRevisionState().getName() : "").addLocalDateTime("Effective from", po.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", po.getRevisionEffectiveTo(), true).add("Last update user", this.resolveUserName(po.getLastUpdateUserIdent())).addLocalDateTime("Last update time", po.getLastUpdateTime(), true);
+    }
 //
-//    private String resolveUserName(Long userAccountIdent) {
-//        try {
-//            if (userAccountIdent != null && userAccountIdent >= 1L) {
-//                UserAccountPO userAccount = (UserAccountPO)this.dynamicPersister.findByPrimaryKey(UserAccountPO.class, userAccountIdent);
-//                return userAccount.getStakeholderCode() != null ? userAccount.getStakeholderCode() + " / " + userAccount.getUsername() : userAccount.getUsername();
-//            } else {
-//                return "";
-//            }
-//        } catch (XcsdException var3) {
-//            log.error("LifecycleEntityConverter.resolveUserName(): could not find UserAccount for ident = {}", userAccountIdent, var3);
-//            return "";
-//        }
-//    }
+    private String resolveUserName(Long userAccountIdent) {
+        try {
+            if (userAccountIdent != null && userAccountIdent >= 1L) {
+                UserPO userAccount = (UserPO)this.dynamicPersister.findByPrimaryKey(UserPO.class,
+                        userAccountIdent);
+                return "AKN/ " + userAccount.getUsername().toUpperCase();
+            } else {
+                return "";
+            }
+        } catch (RuntimeException var3) {
+            log.error("LifecycleEntityConverter.resolveUserName(): could not find UserAccount for ident = {}", userAccountIdent, var3);
+            return "";
+        }
+    }
 
     @Generated
     public LifecycleEntityConverter() {

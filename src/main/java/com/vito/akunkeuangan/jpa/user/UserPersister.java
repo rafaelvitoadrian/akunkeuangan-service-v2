@@ -90,15 +90,12 @@ public class UserPersister extends JPALifecycleEntityPersister<UserPO> {
     @Transactional
     public UserPO updateUsers(UserPO userPO) {
         UserPO current = (UserPO)this.findById(userPO.getEntityIdent());
-        String tempPassword = userPO.getPassword();
         if (userPO.getPassword() != null && !userPO.getPassword().isEmpty()) {
             String salt = current.getSalt();
             String pwdHash = this.getPasswordHash(salt, userPO.getPassword());
             if (!current.getPwdHash().equals(pwdHash)) {
                 userPO.setSalt(this.getNewPasswordSalt());
                 userPO.setPwdHash(this.getPasswordHash(userPO.getSalt(), userPO.getPassword()));
-                userPO.setPassword(PasswordHashUtil.hashPassword(tempPassword));
-                log.info("TempPassword {},Hashed {}",tempPassword,PasswordHashUtil.hashPassword(tempPassword));
             } else {
                 userPO.setSalt(salt);
                 userPO.setPwdHash(current.getPwdHash());
@@ -115,13 +112,15 @@ public class UserPersister extends JPALifecycleEntityPersister<UserPO> {
         this.deleteLifecycleEntity(identUserAccount);
         return true;
     }
-
+    @Transactional
     public UserPO updatePassword(long identUserAccount, String newPassword) {
         UserPO userAccount = (UserPO)this.findByPrimaryKey(identUserAccount);
         String salt = this.getNewPasswordSalt();
         userAccount.setPwdHash(this.getPasswordHash(salt, newPassword));
         userAccount.setSalt(salt);
-        return userAccount;
+        userAccount.setPassword(PasswordHashUtil.hashPassword(newPassword));
+        this.updateLifecycled(userAccount);
+        return (UserPO)this.findById(userAccount.getEntityIdent());
     }
 
     public UserPO fetchUserAccountByUserNameStakeholderAndPw(String username, String password) {

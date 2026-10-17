@@ -1,6 +1,9 @@
 package com.vito.akunkeuangan.kernel.security;
 
+import com.vito.akunkeuangan.common.util.execption.AkunException;
+import com.vito.akunkeuangan.common.util.execption.AkunRestValidationException;
 import com.vito.akunkeuangan.jpa.user.UserPO;
+import com.vito.akunkeuangan.server.util.i18n.ErrorMessages;
 
 import java.util.Deque;
 
@@ -16,7 +19,7 @@ public class AuthenticatorDriver {
         do {
             if (authenticatorDeque.isEmpty()) {
                 if (userAccount == null) {
-                    throw new RuntimeException("invalid.user.name.password)");
+                    throw new AkunRestValidationException(ErrorMessages.msg("invalid.user.name.password"));
                 }
 
                 return userAccount;
@@ -25,7 +28,7 @@ public class AuthenticatorDriver {
             authenticator = (IAuthenticator)authenticatorDeque.pop();
             userAccount = authenticator.authenticate(userName, password);
             if (userAccount == null && authenticator.getUseFirstPass()) {
-                throw new RuntimeException("invalid.user.name.password)");
+                throw new AkunRestValidationException(ErrorMessages.msg("invalid.user.name.password"));
             }
         } while(userAccount == null || !authenticator.getUseFirstPass());
 

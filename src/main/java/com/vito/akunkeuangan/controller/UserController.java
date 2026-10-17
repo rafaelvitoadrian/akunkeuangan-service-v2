@@ -7,6 +7,7 @@ import com.vito.akunkeuangan.jpa.akunkeuangan.AkunKeuanganPO;
 import com.vito.akunkeuangan.jpa.user.UserPO;
 import com.vito.akunkeuangan.jpa.user.UserPersister;
 import com.vito.akunkeuangan.model.akunkeuangan.AkunKeuangan;
+import com.vito.akunkeuangan.model.users.ChangePassword;
 import com.vito.akunkeuangan.model.users.Users;
 import com.vito.akunkeuangan.service.user.IUserService;
 import com.vito.akunkeuangan.service.user.UserService;
@@ -57,6 +58,11 @@ public class UserController {
     @PostMapping
     public  ResponseEntity<Object> saveUser(@RequestBody Users user) {
         return ResponseEntity.ok(this.userService.createUser(this.usersConverter.convert(user)));
+    }
+
+    @PostMapping("/change-password")
+    public  ResponseEntity<Object> changePassword(@RequestBody ChangePassword user) {
+        return ResponseEntity.ok(this.userService.changePassword(user.getIdentUser(),user.getNewPassword()));
     }
 
     @PutMapping

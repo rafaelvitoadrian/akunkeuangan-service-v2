@@ -1,178 +1,501 @@
-2026-06-01 01:44:33,326 [main] INFO  c.v.a.AkunApplication - Starting AkunApplication using Java 11.0.22 on TOBA with PID 13504 (C:\Users\LENOVO\Documents\Code\Java\akunkeuangan-v2\target\classes started by LENOVO in C:\Users\LENOVO\Documents\Code\Java\akunkeuangan-v2)
-2026-06-01 01:44:33,338 [main] INFO  c.v.a.AkunApplication - No active profile set, falling back to 1 default profile: "default"
-2026-06-01 01:44:34,882 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-01 01:44:34,974 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 80 ms. Found 0 JPA repository interfaces.
-2026-06-01 01:44:36,051 [main] INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat initialized with port(s): 9090 (http)
-2026-06-01 01:44:36,060 [main] INFO  o.a.c.h.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
-2026-06-01 01:44:36,063 [main] INFO  o.a.c.c.StandardService - Starting service [Tomcat]
-2026-06-01 01:44:36,063 [main] INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
-2026-06-01 01:44:36,311 [main] INFO  o.a.c.c.C.[.[.[/] - Initializing Spring embedded WebApplicationContext
-2026-06-01 01:44:36,311 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2912 ms
-2026-06-01 01:44:36,854 [main] INFO  o.h.j.i.u.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-06-01 01:44:36,956 [main] INFO  o.h.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
-2026-06-01 01:44:37,185 [main] INFO  o.h.a.c.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
-2026-06-01 01:44:37,351 [main] INFO  o.h.d.Dialect - HHH000400: Using dialect: org.hibernate.dialect.Oracle12cDialect
-2026-06-01 01:44:38,216 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2026-06-01 01:44:38,373 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-01 01:44:38,479 [main] INFO  c.z.h.HikariDataSource - HikariPool-1 - Starting...
-2026-06-01 01:44:38,985 [main] INFO  c.z.h.HikariDataSource - HikariPool-1 - Start completed.
-2026-06-01 01:44:39,220 [main] INFO  c.z.h.HikariDataSource - HikariPool-2 - Starting...
-2026-06-01 01:44:39,251 [main] INFO  c.z.h.HikariDataSource - HikariPool-2 - Start completed.
-2026-06-01 01:44:39,606 [main] INFO  c.v.a.j.r.BusinessEntityReplication - BusinessEntityReplication is enabled and will replicate create/update of AkunKeuangan, Category, TransaksiKeuangan
-2026-06-01 01:44:39,664 [SIUpdateHandler] INFO  c.v.a.s.t.TKSIUpdateHandler - Post commit SIUpdateHandler starting
-2026-06-01 01:44:39,724 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.interest.instrument.price.source loaded with value [CCP]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property trigger.periodic.batch.settlement.on.restart.enabled loaded with value [false]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property trigger.periodic.individual.node.batch.settlement.on.restart.enabled loaded with value [false]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property accounts.single.view loaded with value [false]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property message.paging.size loaded with value [40]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property automatic.cash.account.creation loaded with value [false]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.daily.report loaded with value [true]
-2026-06-01 01:44:39,725 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.reconciliation.number.of.days.to.keep loaded with value [5]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property intraday.report.generation.disabled loaded with value [false]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property instruction.reference.iso15022.compliant loaded with value [false]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.nff.enabled loaded with value [true]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property restriction.order.ignore.cash.only.ca loaded with value [true]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property calendar.spontaneity.flag.threshold loaded with value [0]
-2026-06-01 01:44:39,726 [main] INFO  c.v.a.c.AkunConfigurationCache - System property calendar.spontaneity.flag.enabled loaded with value [false]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name loaded with value [ ]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name.color loaded with value [ ]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name.font loaded with value [ ]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property release.queued.account.restrictions.no.days loaded with value [1]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property customer loaded with value [core]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property securities.account.type.beneficial.owner.accountid.generator.class loaded with value [SecuritiesAccountNumberLegalIdGenerator]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property securities.account.type.initial.register.accountid.generator.class loaded with value [SecuritiesAccountNumberLegalIdGenerator]
-2026-06-01 01:44:39,727 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.quality.rule loaded with value [1]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.min.length loaded with value [8]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.min.change.before.reuse loaded with value [7]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.validity.period loaded with value [90]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.supported.languages loaded with value [en-GB]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.server.service.member.batch loaded with value [/reportengine/report/runMemberReportBatch]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.launchpage.title loaded with value [X-stream CSD&trade;]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.product.mode loaded with value [xcsd]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.server.url loaded with value [http://localhost:8080]
-2026-06-01 01:44:39,728 [main] INFO  c.v.a.c.AkunConfigurationCache - System property document.attachment.size loaded with value [5242880]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.timeoutInMins loaded with value [15]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property is.test loaded with value [true]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.delay loaded with value [5]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.cut.off.time.buffer loaded with value [0]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property document.attachment.expiry.notify.days loaded with value [7]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property si.server.url loaded with value [http://localhost:9091]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.audit.number.of.days.to.keep loaded with value [120]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.bundle.commit.size loaded with value [1000]
-2026-06-01 01:44:39,729 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.minimum.proportion.lender loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.partial.settlement.enabled loaded with value [true]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.polling.interval.seconds loaded with value [1800]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.balances.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.operating.date.change.button.enabled loaded with value [false]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.enabled loaded with value [true]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property links.allowed.only.for.system.instructions loaded with value [false]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property account.suspended.before.deactivated.via.messaging loaded with value [false]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.minimum.proportion.to.conclude.loan loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property investor.suspended.before.deactivated.via.messaging loaded with value [false]
-2026-06-01 01:44:39,730 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.deposit.requires.balance.reservation loaded with value [true]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.instrument.number.of.days.to.keep loaded with value [-1]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property file.upload.size.ca loaded with value [99999999]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property external.registrar.deposit.withdrawal.approval.deadline.days loaded with value [-1]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.deposit.withdrawal.approval.deadline.days loaded with value [-1]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.transfers.approval.deadline.days loaded with value [-1]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property digitalasset.enabled loaded with value [true]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property digitalasset.accountmodel loaded with value [CSD]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property liquidity.sweepout.enabled loaded with value [false]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property realignment.duration loaded with value [30]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property useraccount.one.session.per.account loaded with value [false]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.reports.per.day loaded with value [false]
-2026-06-01 01:44:39,731 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.quarterly.report loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.annual.report loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.file.prefix loaded with value [ID]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.master.reports.per.year loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.master.reports.per.quarter loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.records.per.message loaded with value [100]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.purge.annually loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.purge.quarterly loaded with value [false]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.intr loaded with value [5]
-2026-06-01 01:44:39,732 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.pcal loaded with value [5]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.redm loaded with value [5]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property participant.user.lock.out loaded with value [false]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.set.market.side.onhold loaded with value [false]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.ca.event.id.year.prefix.property loaded with value [true]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property allow.future.trade.date loaded with value [false]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.ca.number.of.days.to.keep loaded with value [60]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property participant.user.failed.login.attempts loaded with value [3]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.settlement.instructions.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.restriction.orders.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.cash.instructions.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.fee.and.invoice.days.after.payment.to.keep loaded with value [10]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.fee.and.invoice.number.of.days.to.keep.not.applicable loaded with value [0]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property max.partial.optimization.rounds loaded with value [10]
-2026-06-01 01:44:39,733 [main] INFO  c.v.a.c.AkunConfigurationCache - System property bulk.distribution.create.investor.batch.size loaded with value [1]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property bulk.distribution.create.account.batch.size loaded with value [1]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.maximum.loan.attempts loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.trigger.enabled loaded with value [false]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.action.enabled loaded with value [false]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property tax.authority.info loaded with value [Tax authority short name: XXX;Tax authority long name: XXX;Tax authority BIC: XXX;Tax authority bank account: XXX;Bank BIC: XXX;Currency: XXX]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.iso.references.number.of.days.to.keep loaded with value [14]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.iso.message.logs.number.of.days.to.keep loaded with value [30]
-2026-06-01 01:44:39,734 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.overdue.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.pending.recall.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.requested.minimum.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.requested.maximum.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.automatic.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.automatic.type loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.openEnded.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,735 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.intermediary.securities.account.identifier loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.valid.intermediary.account.types loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.allegement.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.reservation.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.settlement.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.ignore.cash.only.ca loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.opening.leg.generation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.closing.leg.generation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.unmatched.sfi.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,736 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.on.hold.by.delivering.party loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.manufactured.payments loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.manufactured.payments.on.sfi.level loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.collateral.blocked loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.collateral.blocked.on.sfi.level loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.lender.recall.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.borrower.early.return.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.borrower.partial.settlement.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,737 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.dummy.instrument loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.transformation.on.disn.corporate.actions loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property ca.transformations.number.of.days loaded with value [20]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.calculate.preliminary.entitlements loaded with value [false]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.no.days.before.expiry.to.notify loaded with value [5]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.allow.re.calculate.entitlements.for.amended.balances loaded with value [false]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.autogeneration.onvalidationfailure.create.incomplete.unconfirmed loaded with value [false]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.allow.complete loaded with value [false]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.generate.reverse.market.claims loaded with value [true]
-2026-06-01 01:44:39,738 [main] INFO  c.v.a.c.AkunConfigurationCache - System property ca.market.claims.number.of.days loaded with value [20]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.allow.complete.intr loaded with value [true]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.pred loaded with value [5]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.ca.simulation.number.of.days.to.keep loaded with value [5]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.simulation.first.run loaded with value [2]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.simulation.second.run loaded with value [1]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.while.inprogress.allow.new.options loaded with value [false]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.while.inprogress.allow.new.movements loaded with value [false]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.generate.iso.notifications loaded with value [true]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property display.blocked.for.substitution loaded with value [false]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.headrooms.number.of.days.to.keep loaded with value [90]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.allow.full.re.calculate.entitlements loaded with value [false]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.instrument.prices.number.of.days.to.keep loaded with value [425]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.payment.request.number.of.days.to.keep loaded with value [425]
-2026-06-01 01:44:39,739 [main] INFO  c.v.a.c.AkunConfigurationCache - System property four.eyes.on.incomming.si loaded with value [false]
-2026-06-01 01:44:39,740 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purge.repeat.interval loaded with value [1]
-2026-06-01 01:44:39,745 [main] INFO  c.v.a.t.SecurityUtil - Application is in Test Mode, with Static SecureKey
-2026-06-01 01:44:40,125 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-0
-2026-06-01 01:44:40,126 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-1
-2026-06-01 01:44:40,126 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-4
-2026-06-01 01:44:40,126 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-2
-2026-06-01 01:44:40,126 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-3
-2026-06-01 01:44:40,127 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-7
-2026-06-01 01:44:40,127 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-5
-2026-06-01 01:44:40,128 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-8
-2026-06-01 01:44:40,128 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-9
-2026-06-01 01:44:40,128 [SIUpdateWorker-10] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-10
-2026-06-01 01:44:40,127 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-6
-2026-06-01 01:44:40,341 [ActiveMQ Task-1] WARN  o.a.a.t.f.FailoverTransport - Failed to connect to [tcp://localhost:61617] after: 1 attempt(s) with Connection refused: connect, continuing to retry.
-2026-06-01 01:44:45,627 [ActiveMQ Task-1] WARN  o.a.a.t.f.FailoverTransport - Failed to connect to [tcp://localhost:61617] after: 10 attempt(s) with Connection refused: connect, continuing to retry.
+2026-10-18 02:02:52,396 [background-preinit] INFO  o.h.v.i.u.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-10-18 02:02:52,490 [main] INFO  c.v.a.AkunApplication - Starting AkunApplication using Java 11.0.22 on TOBA with PID 25440 (C:\Users\LENOVO\Documents\Code\Java\akunkeuangan-v2\target\classes started by LENOVO in C:\Users\LENOVO\Documents\Code\Java\akunkeuangan-v2)
+2026-10-18 02:02:52,495 [main] INFO  c.v.a.AkunApplication - No active profile set, falling back to 1 default profile: "default"
+2026-10-18 02:02:54,057 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-18 02:02:54,158 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 89 ms. Found 0 JPA repository interfaces.
+2026-10-18 02:02:55,735 [main] INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat initialized with port(s): 9090 (http)
+2026-10-18 02:02:55,744 [main] INFO  o.a.c.h.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
+2026-10-18 02:02:55,749 [main] INFO  o.a.c.c.StandardService - Starting service [Tomcat]
+2026-10-18 02:02:55,750 [main] INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-10-18 02:02:56,022 [main] INFO  o.a.c.c.C.[.[.[/] - Initializing Spring embedded WebApplicationContext
+2026-10-18 02:02:56,023 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3481 ms
+2026-10-18 02:02:56,680 [main] INFO  o.h.j.i.u.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-10-18 02:02:56,807 [main] INFO  o.h.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-10-18 02:02:57,060 [main] INFO  o.h.a.c.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-10-18 02:02:57,272 [main] INFO  o.h.d.Dialect - HHH000400: Using dialect: org.hibernate.dialect.Oracle12cDialect
+2026-10-18 02:02:58,300 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-10-18 02:02:58,474 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-18 02:02:58,634 [main] INFO  c.z.h.HikariDataSource - HikariPool-1 - Starting...
+2026-10-18 02:02:59,149 [main] INFO  c.z.h.HikariDataSource - HikariPool-1 - Start completed.
+2026-10-18 02:02:59,631 [main] INFO  c.z.h.HikariDataSource - HikariPool-2 - Starting...
+2026-10-18 02:02:59,683 [main] INFO  c.z.h.HikariDataSource - HikariPool-2 - Start completed.
+2026-10-18 02:03:00,012 [main] INFO  c.v.a.j.r.BusinessEntityReplication - BusinessEntityReplication is enabled and will replicate create/update of AkunKeuangan, Category, TransaksiKeuangan
+2026-10-18 02:03:00,103 [SIUpdateHandler] INFO  c.v.a.s.t.TKSIUpdateHandler - Post commit SIUpdateHandler starting
+2026-10-18 02:03:00,213 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.interest.instrument.price.source loaded with value [CCP]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property trigger.periodic.batch.settlement.on.restart.enabled loaded with value [false]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property trigger.periodic.individual.node.batch.settlement.on.restart.enabled loaded with value [false]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property accounts.single.view loaded with value [false]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property message.paging.size loaded with value [40]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property automatic.cash.account.creation loaded with value [false]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.daily.report loaded with value [true]
+2026-10-18 02:03:00,214 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.reconciliation.number.of.days.to.keep loaded with value [5]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property intraday.report.generation.disabled loaded with value [false]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property instruction.reference.iso15022.compliant loaded with value [false]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.nff.enabled loaded with value [true]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property restriction.order.ignore.cash.only.ca loaded with value [true]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property calendar.spontaneity.flag.threshold loaded with value [0]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property calendar.spontaneity.flag.enabled loaded with value [false]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name loaded with value [ ]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name.color loaded with value [ ]
+2026-10-18 02:03:00,215 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.system.name.font loaded with value [ ]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property release.queued.account.restrictions.no.days loaded with value [1]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property customer loaded with value [core]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property securities.account.type.beneficial.owner.accountid.generator.class loaded with value [SecuritiesAccountNumberLegalIdGenerator]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property securities.account.type.initial.register.accountid.generator.class loaded with value [SecuritiesAccountNumberLegalIdGenerator]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.quality.rule loaded with value [1]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.min.length loaded with value [8]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.min.change.before.reuse loaded with value [7]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property password.validity.period loaded with value [90]
+2026-10-18 02:03:00,216 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.supported.languages loaded with value [en-GB]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.server.service.member.batch loaded with value [/reportengine/report/runMemberReportBatch]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.launchpage.title loaded with value [X-stream CSD&trade;]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.product.mode loaded with value [xcsd]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.server.url loaded with value [http://localhost:8080]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property document.attachment.size loaded with value [5242880]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.timeoutInMins loaded with value [15]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property is.test loaded with value [true]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.delay loaded with value [5]
+2026-10-18 02:03:00,217 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.cut.off.time.buffer loaded with value [0]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property document.attachment.expiry.notify.days loaded with value [7]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property si.server.url loaded with value [http://localhost:9091]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.audit.number.of.days.to.keep loaded with value [120]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.bundle.commit.size loaded with value [1000]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.minimum.proportion.lender loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.partial.settlement.enabled loaded with value [true]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.polling.interval.seconds loaded with value [1800]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.balances.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property workstation.operating.date.change.button.enabled loaded with value [false]
+2026-10-18 02:03:00,218 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.job.enabled loaded with value [true]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property links.allowed.only.for.system.instructions loaded with value [false]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property account.suspended.before.deactivated.via.messaging loaded with value [false]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.minimum.proportion.to.conclude.loan loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property investor.suspended.before.deactivated.via.messaging loaded with value [false]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.deposit.requires.balance.reservation loaded with value [true]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.instrument.number.of.days.to.keep loaded with value [-1]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property file.upload.size.ca loaded with value [99999999]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property external.registrar.deposit.withdrawal.approval.deadline.days loaded with value [-1]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.deposit.withdrawal.approval.deadline.days loaded with value [-1]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property internal.registrar.transfers.approval.deadline.days loaded with value [-1]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property digitalasset.enabled loaded with value [true]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property digitalasset.accountmodel loaded with value [CSD]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property liquidity.sweepout.enabled loaded with value [false]
+2026-10-18 02:03:00,219 [main] INFO  c.v.a.c.AkunConfigurationCache - System property realignment.duration loaded with value [30]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property useraccount.one.session.per.account loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.reports.per.day loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.quarterly.report loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.send.annual.report loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.file.prefix loaded with value [ID]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.master.reports.per.year loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.multiple.master.reports.per.quarter loaded with value [false]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.records.per.message loaded with value [100]
+2026-10-18 02:03:00,220 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.purge.annually loaded with value [false]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property anna.reporting.purge.quarterly loaded with value [false]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.intr loaded with value [5]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.pcal loaded with value [5]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.redm loaded with value [5]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property participant.user.lock.out loaded with value [false]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.set.market.side.onhold loaded with value [false]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.ca.event.id.year.prefix.property loaded with value [true]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property allow.future.trade.date loaded with value [false]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.ca.number.of.days.to.keep loaded with value [60]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property participant.user.failed.login.attempts loaded with value [3]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.settlement.instructions.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,221 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.restriction.orders.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.cash.instructions.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.fee.and.invoice.days.after.payment.to.keep loaded with value [10]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.fee.and.invoice.number.of.days.to.keep.not.applicable loaded with value [0]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property max.partial.optimization.rounds loaded with value [10]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property bulk.distribution.create.investor.batch.size loaded with value [1]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property bulk.distribution.create.account.batch.size loaded with value [1]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.maximum.loan.attempts loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property report.trigger.enabled loaded with value [false]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property settlement.allegement.action.enabled loaded with value [false]
+2026-10-18 02:03:00,222 [main] INFO  c.v.a.c.AkunConfigurationCache - System property tax.authority.info loaded with value [Tax authority short name: XXX;Tax authority long name: XXX;Tax authority BIC: XXX;Tax authority bank account: XXX;Bank BIC: XXX;Currency: XXX]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.iso.references.number.of.days.to.keep loaded with value [14]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.iso.message.logs.number.of.days.to.keep loaded with value [30]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.overdue.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.pending.recall.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.requested.minimum.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.requested.maximum.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.automatic.duration loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.automatic.type loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.openEnded.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.intermediary.securities.account.identifier loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,223 [main] INFO  c.v.a.c.AkunConfigurationCache - System property isbl.main.property.valid.intermediary.account.types loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.allegement.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.reservation.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.settlement.deadline loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property pledge.main.property.pledge.ignore.cash.only.ca loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.opening.leg.generation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.closing.leg.generation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.unmatched.sfi.cancellation.period loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.on.hold.by.delivering.party loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.manufactured.payments loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,224 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.manufactured.payments.on.sfi.level loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.collateral.blocked loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.collateral.blocked.on.sfi.level loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.lender.recall.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.borrower.early.return.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.isbl.borrower.partial.settlement.allowed loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.dummy.instrument loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property nsf.main.property.enable.transformation.on.disn.corporate.actions loaded with value [CONFIG_FILE_PROPERTY_VALUE_USED]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property ca.transformations.number.of.days loaded with value [20]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.calculate.preliminary.entitlements loaded with value [false]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.no.days.before.expiry.to.notify loaded with value [5]
+2026-10-18 02:03:00,225 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.allow.re.calculate.entitlements.for.amended.balances loaded with value [false]
+2026-10-18 02:03:00,226 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.autogeneration.onvalidationfailure.create.incomplete.unconfirmed loaded with value [false]
+2026-10-18 02:03:00,226 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.allow.complete loaded with value [false]
+2026-10-18 02:03:00,226 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.generate.reverse.market.claims loaded with value [true]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property ca.market.claims.number.of.days loaded with value [20]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.allow.complete.intr loaded with value [true]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.advance.generation.pred loaded with value [5]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.ca.simulation.number.of.days.to.keep loaded with value [5]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.simulation.first.run loaded with value [2]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.simulation.second.run loaded with value [1]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.while.inprogress.allow.new.options loaded with value [false]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporate.action.while.inprogress.allow.new.movements loaded with value [false]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.generate.iso.notifications loaded with value [true]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property display.blocked.for.substitution loaded with value [false]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.headrooms.number.of.days.to.keep loaded with value [90]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property corporateactions.allow.full.re.calculate.entitlements loaded with value [false]
+2026-10-18 02:03:00,227 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.instrument.prices.number.of.days.to.keep loaded with value [425]
+2026-10-18 02:03:00,228 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purging.payment.request.number.of.days.to.keep loaded with value [425]
+2026-10-18 02:03:00,228 [main] INFO  c.v.a.c.AkunConfigurationCache - System property four.eyes.on.incomming.si loaded with value [false]
+2026-10-18 02:03:00,228 [main] INFO  c.v.a.c.AkunConfigurationCache - System property purge.repeat.interval loaded with value [1]
+2026-10-18 02:03:00,240 [main] INFO  c.v.a.t.SecurityUtil - Application is in Test Mode, with Static SecureKey
+2026-10-18 02:03:00,901 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-1
+2026-10-18 02:03:00,900 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-0
+2026-10-18 02:03:00,901 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-2
+2026-10-18 02:03:00,901 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-3
+2026-10-18 02:03:00,902 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-4
+2026-10-18 02:03:00,902 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-5
+2026-10-18 02:03:00,903 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-6
+2026-10-18 02:03:00,903 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-7
+2026-10-18 02:03:00,903 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-8
+2026-10-18 02:03:00,904 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-9
+2026-10-18 02:03:00,904 [SIUpdateWorker-10] INFO  c.v.a.s.t.l.SIUpdateWorker - Starting SIUpdateWorker-10
+2026-10-18 02:03:01,126 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,141 [main] INFO  c.v.a.s.t.TKUpdateNotificationManager - SI Update Notification listener activated
+2026-10-18 02:03:01,256 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 05680c3b-dc6b-4233-bf94-3fdff8d1e485
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-18 02:03:01,257 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231735_BC58352F_QU7VFLB3] to Engine
+2026-10-18 02:03:01,265 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231735_05A0FB7A_WHOH8C4J] to Engine
+2026-10-18 02:03:01,267 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231735_19B2DC74_UE7YF7AL] to Engine
+2026-10-18 02:03:01,269 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231735_ECCF0E25_IHNLZ5RJ] to Engine
+2026-10-18 02:03:01,274 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231736_89C512F6_CAD4AP83] to Engine
+2026-10-18 02:03:01,277 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231736_8A85E579_UPG8H8TF] to Engine
+2026-10-18 02:03:01,289 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_5681EFE8_TVLBWMUN] to Engine
+2026-10-18 02:03:01,294 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_6D71F578_J1UJENQG] to Engine
+2026-10-18 02:03:01,300 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_16748C99_PDJDJOD6] to Engine
+2026-10-18 02:03:01,306 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_5681EFE8_TVLBWMUN, STMT260415231738_5681EFE8_TVLBWMUN] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231735_19B2DC74_UE7YF7AL, STMT260415231735_19B2DC74_UE7YF7AL] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231735_ECCF0E25_IHNLZ5RJ, STMT260415231735_ECCF0E25_IHNLZ5RJ] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231736_8A85E579_UPG8H8TF, STMT260415231736_8A85E579_UPG8H8TF] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231735_BC58352F_QU7VFLB3, STMT260415231735_BC58352F_QU7VFLB3] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_16748C99_PDJDJOD6, STMT260415231738_16748C99_PDJDJOD6] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_6D71F578_J1UJENQG, STMT260415231738_6D71F578_J1UJENQG] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231736_89C512F6_CAD4AP83, STMT260415231736_89C512F6_CAD4AP83] to SI intake
+2026-10-18 02:03:01,306 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231735_05A0FB7A_WHOH8C4J, STMT260415231735_05A0FB7A_WHOH8C4J] to SI intake
+2026-10-18 02:03:01,321 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,322 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,322 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,323 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,323 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,323 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,324 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,325 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,325 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,413 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_235DF7FB_S9KNBHFL] to Engine
+2026-10-18 02:03:01,414 [SIUpdateWorker-5] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_235DF7FB_S9KNBHFL, STMT260415231653_235DF7FB_S9KNBHFL] to SI intake
+2026-10-18 02:03:01,422 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,527 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_B0965B9B_R9FH19HW] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_AB5B654C_2CC3EYBA] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_1291EBD8_0Q1ABSGC] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231737_6C016DE7_LJ6ZOJWK] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_0EB00C66_ORAS78S8] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_BF7A641A_MN6YSWCY] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231736_2D703786_2ARIOHAX] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_99474AA2_LO85JQ01] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231736_568C2422_MM8WJUJV] to Engine
+2026-10-18 02:03:01,527 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231736_3DB1E0BF_YEUHZT6M] to Engine
+2026-10-18 02:03:01,528 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_AB5B654C_2CC3EYBA, STMT260415231738_AB5B654C_2CC3EYBA] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_0EB00C66_ORAS78S8, STMT260415231738_0EB00C66_ORAS78S8] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_BF7A641A_MN6YSWCY, STMT260415231738_BF7A641A_MN6YSWCY] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231736_3DB1E0BF_YEUHZT6M, STMT260415231736_3DB1E0BF_YEUHZT6M] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231736_568C2422_MM8WJUJV, STMT260415231736_568C2422_MM8WJUJV] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_B0965B9B_R9FH19HW, STMT260415231739_B0965B9B_R9FH19HW] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_1291EBD8_0Q1ABSGC, STMT260415231738_1291EBD8_0Q1ABSGC] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231736_2D703786_2ARIOHAX, STMT260415231736_2D703786_2ARIOHAX] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-5] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_99474AA2_LO85JQ01, STMT260415231655_99474AA2_LO85JQ01] to SI intake
+2026-10-18 02:03:01,528 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231737_6C016DE7_LJ6ZOJWK, STMT260415231737_6C016DE7_LJ6ZOJWK] to SI intake
+2026-10-18 02:03:01,534 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,534 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,534 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,536 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,536 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,537 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,537 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,537 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,541 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,541 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,569 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_D989C40D_TUZ0QI7E] to Engine
+2026-10-18 02:03:01,573 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_D989C40D_TUZ0QI7E, STMT260415231738_D989C40D_TUZ0QI7E] to SI intake
+2026-10-18 02:03:01,578 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_66B6A55D_CLOIMXJQ] to Engine
+2026-10-18 02:03:01,580 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231737_B1F31D9F_2U8PASNF] to Engine
+2026-10-18 02:03:01,580 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_83615C7A_DEIVJMPF] to Engine
+2026-10-18 02:03:01,581 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231737_7BE57A78_A4SYGBR4] to Engine
+2026-10-18 02:03:01,581 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_66B6A55D_CLOIMXJQ, STMT260415231739_66B6A55D_CLOIMXJQ] to SI intake
+2026-10-18 02:03:01,581 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231737_7BE57A78_A4SYGBR4, STMT260415231737_7BE57A78_A4SYGBR4] to SI intake
+2026-10-18 02:03:01,583 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_199CAB50_LNS6TFQK] to Engine
+2026-10-18 02:03:01,584 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231737_B1F31D9F_2U8PASNF, STMT260415231737_B1F31D9F_2U8PASNF] to SI intake
+2026-10-18 02:03:01,584 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_83615C7A_DEIVJMPF, STMT260415231738_83615C7A_DEIVJMPF] to SI intake
+2026-10-18 02:03:01,584 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_199CAB50_LNS6TFQK, STMT260415231738_199CAB50_LNS6TFQK] to SI intake
+2026-10-18 02:03:01,586 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_E19F78D6_LXJ1ETZ3] to Engine
+2026-10-18 02:03:01,589 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_684A5875_BHDNQENW] to Engine
+2026-10-18 02:03:01,589 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,588 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,590 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_63F357E8_MARKESAI] to Engine
+2026-10-18 02:03:01,595 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,595 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,596 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_63F357E8_MARKESAI, STMT260415231739_63F357E8_MARKESAI] to SI intake
+2026-10-18 02:03:01,588 [SIUpdateWorker-5] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_E19F78D6_LXJ1ETZ3, STMT260415231655_E19F78D6_LXJ1ETZ3] to SI intake
+2026-10-18 02:03:01,594 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_684A5875_BHDNQENW, STMT260415231738_684A5875_BHDNQENW] to SI intake
+2026-10-18 02:03:01,599 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_984F27F7_ZF7R7SQM] to Engine
+2026-10-18 02:03:01,600 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,602 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,600 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_984F27F7_ZF7R7SQM, STMT260415231739_984F27F7_ZF7R7SQM] to SI intake
+2026-10-18 02:03:01,607 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,609 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,618 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,618 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,627 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_7069A6DE_YYBHUNXG] to Engine
+2026-10-18 02:03:01,630 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_7069A6DE_YYBHUNXG, STMT260415231739_7069A6DE_YYBHUNXG] to SI intake
+2026-10-18 02:03:01,584 [ActiveMQ Transport: tcp://localhost/127.0.0.1:61617@57912] WARN  o.a.a.t.f.FailoverTransport - Transport (tcp://localhost:61617) failed, not attempting to automatically reconnect
+java.io.EOFException: null
+	at java.io.DataInputStream.readInt(DataInputStream.java:397) ~[?:?]
+	at org.apache.activemq.openwire.OpenWireFormat.unmarshal(OpenWireFormat.java:280) ~[activemq-client-5.16.7.jar:5.16.7]
+	at org.apache.activemq.transport.tcp.TcpTransport.readCommand(TcpTransport.java:240) ~[activemq-client-5.16.7.jar:5.16.7]
+	at org.apache.activemq.transport.tcp.TcpTransport.doRun(TcpTransport.java:232) ~[activemq-client-5.16.7.jar:5.16.7]
+	at org.apache.activemq.transport.tcp.TcpTransport.run(TcpTransport.java:215) ~[activemq-client-5.16.7.jar:5.16.7]
+	at java.lang.Thread.run(Thread.java:834) ~[?:?]
+2026-10-18 02:03:01,634 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_D31675AC_P3VNN94R] to Engine
+2026-10-18 02:03:01,633 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_04A54D9C_7OTFEPQU] to Engine
+2026-10-18 02:03:01,635 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_D31675AC_P3VNN94R, STMT260415231740_D31675AC_P3VNN94R] to SI intake
+2026-10-18 02:03:01,637 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_04A54D9C_7OTFEPQU, STMT260415231739_04A54D9C_7OTFEPQU] to SI intake
+2026-10-18 02:03:01,637 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,647 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_E26C57D6_LWRGQKU7] to Engine
+2026-10-18 02:03:01,647 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,651 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_E26C57D6_LWRGQKU7, STMT260415231739_E26C57D6_LWRGQKU7] to SI intake
+2026-10-18 02:03:01,651 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_3C86E48F_S7BMZYMU] to Engine
+2026-10-18 02:03:01,654 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,654 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_3C86E48F_S7BMZYMU, STMT260415231740_3C86E48F_S7BMZYMU] to SI intake
+2026-10-18 02:03:01,655 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_E4FB1CF5_JZMHNRN9] to Engine
+2026-10-18 02:03:01,657 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_E4FB1CF5_JZMHNRN9, STMT260415231739_E4FB1CF5_JZMHNRN9] to SI intake
+2026-10-18 02:03:01,656 [SIUpdateWorker-5] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_0BECCCAC_0DRGJPD6] to Engine
+2026-10-18 02:03:01,656 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231738_44773EA8_H5YNAASO] to Engine
+2026-10-18 02:03:01,658 [SIUpdateWorker-5] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_0BECCCAC_0DRGJPD6, STMT260415231656_0BECCCAC_0DRGJPD6] to SI intake
+2026-10-18 02:03:01,658 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231738_44773EA8_H5YNAASO, STMT260415231738_44773EA8_H5YNAASO] to SI intake
+2026-10-18 02:03:01,668 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,668 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,668 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,669 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,670 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,671 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_748DABAE_ZRWH8JHB] to Engine
+2026-10-18 02:03:01,675 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_748DABAE_ZRWH8JHB, STMT260415231739_748DABAE_ZRWH8JHB] to SI intake
+2026-10-18 02:03:01,691 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,693 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_D9389AC6_BY2LI5L9] to Engine
+2026-10-18 02:03:01,694 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_D9389AC6_BY2LI5L9, STMT260415231740_D9389AC6_BY2LI5L9] to SI intake
+2026-10-18 02:03:01,701 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,701 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_0633DFF0_PYNMD7FM] to Engine
+2026-10-18 02:03:01,701 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_8114C969_SORVA9Y9] to Engine
+2026-10-18 02:03:01,702 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_8114C969_SORVA9Y9, STMT260415231740_8114C969_SORVA9Y9] to SI intake
+2026-10-18 02:03:01,702 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_0633DFF0_PYNMD7FM, STMT260415231740_0633DFF0_PYNMD7FM] to SI intake
+2026-10-18 02:03:01,705 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231652_E6DF623E_50GH56K8] to Engine
+2026-10-18 02:03:01,706 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231652_E6DF623E_50GH56K8, STMT260415231652_E6DF623E_50GH56K8] to SI intake
+2026-10-18 02:03:01,709 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,711 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,712 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,712 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_0DA86C88_KY4DLC0P] to Engine
+2026-10-18 02:03:01,712 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_0DA86C88_KY4DLC0P, STMT260415231739_0DA86C88_KY4DLC0P] to SI intake
+2026-10-18 02:03:01,719 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_5A5C5360_LY0B66IR] to Engine
+2026-10-18 02:03:01,720 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,721 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_5A5C5360_LY0B66IR, STMT260415231740_5A5C5360_LY0B66IR] to SI intake
+2026-10-18 02:03:01,723 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_55901FB9_UDG49PNO] to Engine
+2026-10-18 02:03:01,724 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_55901FB9_UDG49PNO, STMT260415231739_55901FB9_UDG49PNO] to SI intake
+2026-10-18 02:03:01,729 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231741_BC359C36_J9UCEV7W] to Engine
+2026-10-18 02:03:01,729 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,729 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,730 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231741_BC359C36_J9UCEV7W, STMT260415231741_BC359C36_J9UCEV7W] to SI intake
+2026-10-18 02:03:01,734 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,740 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231739_AFB0A40C_MAEUWFB5] to Engine
+2026-10-18 02:03:01,740 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231739_AFB0A40C_MAEUWFB5, STMT260415231739_AFB0A40C_MAEUWFB5] to SI intake
+2026-10-18 02:03:01,744 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,756 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231741_513142E0_AWR69N2Q] to Engine
+2026-10-18 02:03:01,757 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_A868B067_UNLG3HE1] to Engine
+2026-10-18 02:03:01,757 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231741_513142E0_AWR69N2Q, STMT260415231741_513142E0_AWR69N2Q] to SI intake
+2026-10-18 02:03:01,757 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_A868B067_UNLG3HE1, STMT260415231653_A868B067_UNLG3HE1] to SI intake
+2026-10-18 02:03:01,758 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231900_55651068_KMQSEVDB] to Engine
+2026-10-18 02:03:01,759 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231900_55651068_KMQSEVDB, STMT260415231900_55651068_KMQSEVDB] to SI intake
+2026-10-18 02:03:01,760 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,761 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,763 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,772 [main] INFO  o.s.s.w.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3e1f6318, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@23182d4d, org.springframework.security.web.context.SecurityContextPersistenceFilter@5697f801, org.springframework.security.web.header.HeaderWriterFilter@18482805, org.springframework.security.web.authentication.logout.LogoutFilter@85446a, com.vito.akunkeuangan.token.JwtAuthenticationFilter@22ca5fe1, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@39b265c9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3bc00359, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@45cd5c56, org.springframework.security.web.session.SessionManagementFilter@3adf3670, org.springframework.security.web.access.ExceptionTranslationFilter@6e0fd2dc, org.springframework.security.web.access.intercept.AuthorizationFilter@667ce5fa]
+2026-10-18 02:03:01,796 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231900_4E5BA5E5_MRY8KZ3W] to Engine
+2026-10-18 02:03:01,796 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231900_4E5BA5E5_MRY8KZ3W, STMT260415231900_4E5BA5E5_MRY8KZ3W] to SI intake
+2026-10-18 02:03:01,802 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_E9F5388D_AU6FTNPA] to Engine
+2026-10-18 02:03:01,802 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231741_0A50579E_W3MKOPRY] to Engine
+2026-10-18 02:03:01,802 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231740_6E6DFA3C_JVOCPI97] to Engine
+2026-10-18 02:03:01,802 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,802 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231741_0A50579E_W3MKOPRY, STMT260415231741_0A50579E_W3MKOPRY] to SI intake
+2026-10-18 02:03:01,802 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_E9F5388D_AU6FTNPA, STMT260415231653_E9F5388D_AU6FTNPA] to SI intake
+2026-10-18 02:03:01,802 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231740_6E6DFA3C_JVOCPI97, STMT260415231740_6E6DFA3C_JVOCPI97] to SI intake
+2026-10-18 02:03:01,806 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,806 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,807 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,808 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231900_7A5C21F1_2RJXU2OK] to Engine
+2026-10-18 02:03:01,809 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231900_7A5C21F1_2RJXU2OK, STMT260415231900_7A5C21F1_2RJXU2OK] to SI intake
+2026-10-18 02:03:01,811 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_8CD71C1E_RVPRO2FN] to Engine
+2026-10-18 02:03:01,812 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_8CD71C1E_RVPRO2FN, STMT260415231653_8CD71C1E_RVPRO2FN] to SI intake
+2026-10-18 02:03:01,813 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,816 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,818 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231652_563EED86_RXDZPBHE] to Engine
+2026-10-18 02:03:01,818 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_8CFB0DE0_3FJTZDK6] to Engine
+2026-10-18 02:03:01,818 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231652_563EED86_RXDZPBHE, STMT260415231652_563EED86_RXDZPBHE] to SI intake
+2026-10-18 02:03:01,818 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_8CFB0DE0_3FJTZDK6, STMT260415231653_8CFB0DE0_3FJTZDK6] to SI intake
+2026-10-18 02:03:01,826 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,826 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,828 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231654_2052DC92_GIKRFCEQ] to Engine
+2026-10-18 02:03:01,829 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231654_2052DC92_GIKRFCEQ, STMT260415231654_2052DC92_GIKRFCEQ] to SI intake
+2026-10-18 02:03:01,833 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,835 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231900_05781FE0_OUHSNMR2] to Engine
+2026-10-18 02:03:01,835 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231900_05781FE0_OUHSNMR2, STMT260415231900_05781FE0_OUHSNMR2] to SI intake
+2026-10-18 02:03:01,840 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,854 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_AF60335A_C7FNQDAH] to Engine
+2026-10-18 02:03:01,854 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231900_32CC61E8_RS7LAKZT] to Engine
+2026-10-18 02:03:01,855 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_AF60335A_C7FNQDAH, STMT260415231653_AF60335A_C7FNQDAH] to SI intake
+2026-10-18 02:03:01,855 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231652_BB9AC752_HZWBMBCP] to Engine
+2026-10-18 02:03:01,855 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231900_32CC61E8_RS7LAKZT, STMT260415231900_32CC61E8_RS7LAKZT] to SI intake
+2026-10-18 02:03:01,855 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231652_BC08713E_ACVXIRU9] to Engine
+2026-10-18 02:03:01,858 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231652_BC08713E_ACVXIRU9, STMT260415231652_BC08713E_ACVXIRU9] to SI intake
+2026-10-18 02:03:01,858 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231652_BB9AC752_HZWBMBCP, STMT260415231652_BB9AC752_HZWBMBCP] to SI intake
+2026-10-18 02:03:01,861 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_972EED79_OJK6J5LQ] to Engine
+2026-10-18 02:03:01,862 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_972EED79_OJK6J5LQ, STMT260415231653_972EED79_OJK6J5LQ] to SI intake
+2026-10-18 02:03:01,862 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,863 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,864 [SIUpdateWorker-7] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231654_871F3914_BI0HEJUH] to Engine
+2026-10-18 02:03:01,865 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,865 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-18 02:03:01,865 [SIUpdateWorker-7] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231654_871F3914_BI0HEJUH, STMT260415231654_871F3914_BI0HEJUH] to SI intake
+2026-10-18 02:03:01,865 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,866 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,868 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,872 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_191D5D8C_JP3ODDIT] to Engine
+2026-10-18 02:03:01,873 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_191D5D8C_JP3ODDIT, STMT260415231653_191D5D8C_JP3ODDIT] to SI intake
+2026-10-18 02:03:01,876 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_B1B8D05B_WEMSXLPT] to Engine
+2026-10-18 02:03:01,876 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_0743A9F5_SCPQL4G5] to Engine
+2026-10-18 02:03:01,877 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_B1B8D05B_WEMSXLPT, STMT260415231655_B1B8D05B_WEMSXLPT] to SI intake
+2026-10-18 02:03:01,877 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_0743A9F5_SCPQL4G5, STMT260415231655_0743A9F5_SCPQL4G5] to SI intake
+2026-10-18 02:03:01,878 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,880 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,881 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,892 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_DB14B9CC_KZ45NO2R] to Engine
+2026-10-18 02:03:01,893 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_DB14B9CC_KZ45NO2R, STMT260415231653_DB14B9CC_KZ45NO2R] to SI intake
+2026-10-18 02:03:01,898 [SIUpdateWorker-6] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_2E59E289_GW8B7L0A] to Engine
+2026-10-18 02:03:01,899 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_77953C12_8YANU0Y4] to Engine
+2026-10-18 02:03:01,899 [SIUpdateWorker-6] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_2E59E289_GW8B7L0A, STMT260415231656_2E59E289_GW8B7L0A] to SI intake
+2026-10-18 02:03:01,899 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_77953C12_8YANU0Y4, STMT260415231653_77953C12_8YANU0Y4] to SI intake
+2026-10-18 02:03:01,900 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_FFA252CB_K7CF43RW] to Engine
+2026-10-18 02:03:01,900 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_FFA252CB_K7CF43RW, STMT260415231653_FFA252CB_K7CF43RW] to SI intake
+2026-10-18 02:03:01,901 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,903 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,903 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,904 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,910 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_10996A34_RPEYM4OJ] to Engine
+2026-10-18 02:03:01,918 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_10996A34_RPEYM4OJ, STMT260415231653_10996A34_RPEYM4OJ] to SI intake
+2026-10-18 02:03:01,920 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_9CAFC5FB_M0MX7PBJ] to Engine
+2026-10-18 02:03:01,921 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_9CAFC5FB_M0MX7PBJ, STMT260415231653_9CAFC5FB_M0MX7PBJ] to SI intake
+2026-10-18 02:03:01,923 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,928 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,929 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_8106CE03_MKFSILGR] to Engine
+2026-10-18 02:03:01,930 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_8106CE03_MKFSILGR, STMT260415231655_8106CE03_MKFSILGR] to SI intake
+2026-10-18 02:03:01,936 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,940 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_F6B7087C_4IKUWK0B] to Engine
+2026-10-18 02:03:01,941 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_F6B7087C_4IKUWK0B, STMT260415231655_F6B7087C_4IKUWK0B] to SI intake
+2026-10-18 02:03:01,945 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,958 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_4C07718B_KQ9K4KEE] to Engine
+2026-10-18 02:03:01,958 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_4C07718B_KQ9K4KEE, STMT260415231653_4C07718B_KQ9K4KEE] to SI intake
+2026-10-18 02:03:01,959 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_FB5BDCEA_4YFAQFXU] to Engine
+2026-10-18 02:03:01,960 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_FB5BDCEA_4YFAQFXU, STMT260415231656_FB5BDCEA_4YFAQFXU] to SI intake
+2026-10-18 02:03:01,963 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,963 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,972 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231654_892BED7B_U1NQKMBE] to Engine
+2026-10-18 02:03:01,972 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231654_892BED7B_U1NQKMBE, STMT260415231654_892BED7B_U1NQKMBE] to SI intake
+2026-10-18 02:03:01,976 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,976 [SIUpdateWorker-3] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_26285E3C_2YSAROVP] to Engine
+2026-10-18 02:03:01,977 [SIUpdateWorker-3] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_26285E3C_2YSAROVP, STMT260415231656_26285E3C_2YSAROVP] to SI intake
+2026-10-18 02:03:01,981 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,990 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_22C3775A_MRRTNRHH] to Engine
+2026-10-18 02:03:01,991 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_22C3775A_MRRTNRHH, STMT260415231655_22C3775A_MRRTNRHH] to SI intake
+2026-10-18 02:03:01,995 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231654_C42DAD57_CKDAYEFF] to Engine
+2026-10-18 02:03:01,995 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_9D206362_GQUMA2LM] to Engine
+2026-10-18 02:03:01,995 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231654_C42DAD57_CKDAYEFF, STMT260415231654_C42DAD57_CKDAYEFF] to SI intake
+2026-10-18 02:03:01,996 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_9D206362_GQUMA2LM, STMT260415231656_9D206362_GQUMA2LM] to SI intake
+2026-10-18 02:03:01,996 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:01,998 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231653_6DF31C5B_L79JFSPG] to Engine
+2026-10-18 02:03:01,999 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231653_6DF31C5B_L79JFSPG, STMT260415231653_6DF31C5B_L79JFSPG] to SI intake
+2026-10-18 02:03:02,001 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,001 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,006 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,010 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_8F52E93B_QBPZDSSW] to Engine
+2026-10-18 02:03:02,011 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_8F52E93B_QBPZDSSW, STMT260415231656_8F52E93B_QBPZDSSW] to SI intake
+2026-10-18 02:03:02,016 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,026 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_568A2951_EA5WTDZH] to Engine
+2026-10-18 02:03:02,026 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_568A2951_EA5WTDZH, STMT260415231655_568A2951_EA5WTDZH] to SI intake
+2026-10-18 02:03:02,032 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,056 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_2EC6C047_LXJVYBIK] to Engine
+2026-10-18 02:03:02,056 [SIUpdateWorker-0] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_84B2F533_GWFZFEC5] to Engine
+2026-10-18 02:03:02,056 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_2EC6C047_LXJVYBIK, STMT260415231655_2EC6C047_LXJVYBIK] to SI intake
+2026-10-18 02:03:02,056 [SIUpdateWorker-0] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_84B2F533_GWFZFEC5, STMT260415231655_84B2F533_GWFZFEC5] to SI intake
+2026-10-18 02:03:02,059 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231654_C6A0045C_2V1ZGEPJ] to Engine
+2026-10-18 02:03:02,061 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231654_C6A0045C_2V1ZGEPJ, STMT260415231654_C6A0045C_2V1ZGEPJ] to SI intake
+2026-10-18 02:03:02,068 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,070 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,070 [SIUpdateWorker-1] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_037D2CC8_MHILYOC8] to Engine
+2026-10-18 02:03:02,071 [SIUpdateWorker-1] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_037D2CC8_MHILYOC8, STMT260415231656_037D2CC8_MHILYOC8] to SI intake
+2026-10-18 02:03:02,072 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,079 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_43D52CFF_LRVCYJNP] to Engine
+2026-10-18 02:03:02,080 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_43D52CFF_LRVCYJNP, STMT260415231656_43D52CFF_LRVCYJNP] to SI intake
+2026-10-18 02:03:02,090 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,102 [SIUpdateWorker-2] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_DE0A57A6_D0BAP9QI] to Engine
+2026-10-18 02:03:02,102 [SIUpdateWorker-2] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_DE0A57A6_D0BAP9QI, STMT260415231656_DE0A57A6_D0BAP9QI] to SI intake
+2026-10-18 02:03:02,108 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,108 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,114 [SIUpdateWorker-4] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_29233FB4_V5WWXZRR] to Engine
+2026-10-18 02:03:02,115 [SIUpdateWorker-4] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_29233FB4_V5WWXZRR, STMT260415231655_29233FB4_V5WWXZRR] to SI intake
+2026-10-18 02:03:02,120 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,132 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_CAA40562_3GDWBLXE] to Engine
+2026-10-18 02:03:02,133 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_CAA40562_3GDWBLXE, STMT260415231655_CAA40562_3GDWBLXE] to SI intake
+2026-10-18 02:03:02,141 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,153 [SIUpdateWorker-9] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231656_DB2360C2_H0MG5F6J] to Engine
+2026-10-18 02:03:02,155 [SIUpdateWorker-9] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231656_DB2360C2_H0MG5F6J, STMT260415231656_DB2360C2_H0MG5F6J] to SI intake
+2026-10-18 02:03:02,171 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,181 [SIUpdateWorker-8] INFO  c.v.a.s.t.l.SIUpdateWorker - Posting TransaksiKeuangan [STMT260415231655_77DB1407_BWRWR0DT] to Engine
+2026-10-18 02:03:02,181 [SIUpdateWorker-8] INFO  c.v.a.k.s.SettlementKernel - Posting settlement instructions: [STMT260415231655_77DB1407_BWRWR0DT, STMT260415231655_77DB1407_BWRWR0DT] to SI intake
+2026-10-18 02:03:02,187 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:02,442 [main] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-10-18 02:03:02,710 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-10-18 02:03:03,499 [main] INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-10-18 02:03:03,573 [main] INFO  o.a.c.h.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"]
+2026-10-18 02:03:03,602 [main] INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat started on port(s): 9090 (http) with context path ''
+2026-10-18 02:03:03,613 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:03,628 [ActiveMQ Task-1] INFO  o.a.a.t.f.FailoverTransport - Successfully connected to tcp://localhost:61617
+2026-10-18 02:03:03,667 [main] INFO  c.v.a.AkunApplication - Started AkunApplication in 11.634 seconds (JVM running for 13.127)
+2026-10-18 02:03:34,800 [http-nio-9090-exec-1] INFO  o.a.c.c.C.[.[.[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-18 02:03:34,800 [http-nio-9090-exec-1] INFO  o.s.w.s.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-10-18 02:03:34,808 [http-nio-9090-exec-1] INFO  o.s.w.s.DispatcherServlet - Completed initialization in 8 ms
+2026-10-18 02:03:35,558 [http-nio-9090-exec-1] WARN  o.a.c.u.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [318] milliseconds.

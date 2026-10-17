@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.vito.akunkeuangan.audit.model.User;
+import com.vito.akunkeuangan.model.users.Users;
 import lombok.Generated;
 
 public class LifecycleEntity implements Serializable {
@@ -15,6 +17,7 @@ public class LifecycleEntity implements Serializable {
     private LocalDateTime revisionEffectiveTo;
     private LocalDate requestedActivationDate;
     private ActivationType activationType;
+    private Users lastUpdateUser;
     private LocalDateTime lastUpdateTime;
     private RevisionState revisionState;
     private String workflowStatus;
@@ -23,6 +26,9 @@ public class LifecycleEntity implements Serializable {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     public void setLastUpdateTime(LocalDateTime lastUpdateTime) {
         this.lastUpdateTime = lastUpdateTime;
+    }
+    public void setLastUpdateUser(Users lastUpdateUser) {
+        this.lastUpdateUser = lastUpdateUser;
     }
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -38,6 +44,10 @@ public class LifecycleEntity implements Serializable {
     @JsonFormat(pattern = "yyyy-MM-dd")
     public void setRequestedActivationDate(LocalDate requestedActivationDate) {
         this.requestedActivationDate = requestedActivationDate;
+    }
+    @Generated
+    public Users getLastUpdateUser() {
+        return this.lastUpdateUser;
     }
 
     @Generated

@@ -3,8 +3,11 @@ package com.vito.akunkeuangan.controller;
 import com.vito.akunkeuangan.jpa.akunkeuangan.AkunKeuanganPO;
 import com.vito.akunkeuangan.convert.akunkeuangan.AkunKeuanganConverter;
 import com.vito.akunkeuangan.jpa.akunkeuangan.AkunKeuanganPersister;
+import com.vito.akunkeuangan.kernel.validation.Validate;
 import com.vito.akunkeuangan.model.akunkeuangan.AkunKeuangan;
 import com.vito.akunkeuangan.service.akunkeuangan.AccountIdentifierGenerator;
+import com.vito.akunkeuangan.service.akunkeuangan.AkunKeuanganCreatePreValidator;
+import com.vito.akunkeuangan.service.akunkeuangan.AkunKeuanganService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +28,8 @@ public class AkunKeuanganController {
     private AkunKeuanganConverter akunKeuanganConverter;
     @Autowired
     private AccountIdentifierGenerator accountIdentifierGenerator;
-
+    @Autowired
+    private AkunKeuanganService akunKeuanganService;
     public AkunKeuanganController() {
 
     }
@@ -59,7 +63,8 @@ public class AkunKeuanganController {
     public ResponseEntity<Object> create(@RequestBody AkunKeuangan request, Principal principal) {
         request.setAccountNumber(accountIdentifierGenerator.createAccountNumber(request));
         AkunKeuanganPO hasil = akunKeuanganConverter.convert(request);
-        hasil = akunKeuanganPersister.createAkunKeuangan(hasil);
+//        hasil = akunKeuanganPersister.createAkunKeuangan(hasil);
+        hasil = akunKeuanganService.createAkun(hasil);
         return ResponseEntity.ok(hasil);
     }
 

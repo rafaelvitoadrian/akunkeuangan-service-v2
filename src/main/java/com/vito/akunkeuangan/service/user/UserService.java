@@ -65,4 +65,8 @@ public class UserService extends  AbstractService implements IUserService {
         return this.userPersister.updateUsers(user);
     }
 
+    public UserPO changePassword(Long identUser, String newPassword){
+        return this.userPersister.updatePassword(identUser,newPassword);
+    }
+
 }
