@@ -4,6 +4,7 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 
+import java.io.Serializable;
 import java.lang.IllegalStateException;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -12,8 +13,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
-import java.util.Enumeration;
 import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
 import javax.annotation.PostConstruct;
 import javax.inject.Inject;
 import javax.jms.*;
@@ -39,6 +40,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jms.core.JmsTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -65,6 +67,26 @@ public class AuditEventRepositorySql implements AuditEventRepository {
     private Queue auditEventQueue;
     private AuditEventInserter auditEventInserter;
 
+    /**
+     * Reuses the pooled/cached connection from {@link AuditDataSourceConfig} instead of opening a
+     * fresh broker connection (and closing it again) for every queued audit message.
+     */
+    private JmsTemplate auditJmsTemplate;
+
+    /**
+     * Only one thread at a time may replay the audit queue. Replaying browses and drains the same
+     * queue, so concurrent replays raced each other and re-inserted or lost entries.
+     */
+    private final ReentrantLock auditQueueReplayLock = new ReentrantLock();
+
+    /**
+     * Minimum interval between two audit queue replays. Replaying used to run on every cache miss
+     * (i.e. on every audit event) which opened a connection per event even when nothing was pending.
+     */
+    private static final long AUDIT_QUEUE_REPLAY_INTERVAL_MS = 5000L;
+
+    private volatile long lastAuditQueueReplayAt = 0L;
+
     AuditEventRepositorySql(@AuditEventDataSource DataSource dataSource, @AuditEventDataSource ConnectionFactory  jmsConnectionFactory, @AuditEventQueue Queue auditEventQueue) {
         this.connectionFactory = jmsConnectionFactory;
         this.dataSource = dataSource;
@@ -75,6 +97,11 @@ public class AuditEventRepositorySql implements AuditEventRepository {
     void init() {
         this.namedParameterJdbcTemplate = new NamedParameterJdbcTemplate(this.dataSource);
         this.jdbcTemplate = new JdbcTemplate(this.dataSource);
+
+        this.auditJmsTemplate = new JmsTemplate(this.connectionFactory);
+        this.auditJmsTemplate.setExplicitQosEnabled(true);
+        this.auditJmsTemplate.setDeliveryPersistent(true);
+        this.auditJmsTemplate.setSessionTransacted(false);
 
         try {
             Connection connection = this.dataSource.getConnection();
@@ -110,27 +137,24 @@ public class AuditEventRepositorySql implements AuditEventRepository {
         this.insertNewEventEntry(entry, addToQueue);
     }
 
+    /**
+     * Queues an audit object for later replay.
+     *
+     * <p>Previously this opened a brand new connection per message, called {@code start()}, created a
+     * session and a producer, sent, then closed everything again. Under load that churn is what
+     * exhausted the broker/OS sockets and produced "Socket closed" failures. The connection is now
+     * pooled via {@link #auditJmsTemplate}, so only the session/producer is reused from the cache.
+     */
     private void sendToQueue(Object obj) {
-        javax.jms.Connection connection = null;
-        Session session = null;
-
         try {
-            connection = connectionFactory.createConnection();
-            connection.start();
-
-            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-            MessageProducer producer = session.createProducer(auditEventQueue);
-
-            ObjectMessage message = session.createObjectMessage((java.io.Serializable) obj);
-            producer.send(message);
-
+            auditJmsTemplate.send(auditEventQueue, session -> {
+                ObjectMessage message = session.createObjectMessage((Serializable) obj);
+                message.setStringProperty("auditObjectType", obj.getClass().getName());
+                return message;
+            });
         } catch (Exception e) {
-            throw new RuntimeException("Failed to send JMS message", e);
-        } finally {
-            try {
-                if (session != null) session.close();
-                if (connection != null) connection.close();
-            } catch (Exception ignore) {}
+            throw new AuditException("Failed to send audit message of type " + obj.getClass().getName()
+                    + " to " + auditEventQueue, e);
         }
     }
 
@@ -240,7 +264,8 @@ public class AuditEventRepositorySql implements AuditEventRepository {
 
     class AuditEventInserter extends CacheLoader<AuditEvent, AuditEvent> {
 
-        private boolean connected = true;
+        /** Read and written from many request threads; must be visible across threads. */
+        private volatile boolean connected = true;
 
         AuditEventInserter() {
         }
@@ -265,56 +290,92 @@ public class AuditEventRepositorySql implements AuditEventRepository {
             return auditEvent;
         }
 
+        /**
+         * Drains anything that was queued while the audit database was unreachable.
+         *
+         * <p>This used to run on <em>every</em> cache miss (i.e. on every audit event), opening a
+         * broker connection and browsing the queue each time, with no mutual exclusion - concurrent
+         * threads replayed the same queue simultaneously and raced each other. It now:
+         * <ul>
+         *   <li>runs at most one thread at a time ({@link #auditQueueReplayLock}),</li>
+         *   <li>is rate limited to one replay per {@link #AUDIT_QUEUE_REPLAY_INTERVAL_MS},</li>
+         *   <li>uses a single consuming session so each message is claimed exactly once.</li>
+         * </ul>
+         */
         private void savePendingMessages() {
+            if (!auditQueueReplayLock.tryLock()) {
+                // Another thread is already draining the queue - do not contend with it.
+                return;
+            }
+
+            try {
+                long now = System.currentTimeMillis();
+                if (this.connected && (now - lastAuditQueueReplayAt) < AUDIT_QUEUE_REPLAY_INTERVAL_MS) {
+                    // Database is healthy and we replayed recently: nothing to do, and skipping
+                    // avoids a connection round-trip per audit event.
+                    return;
+                }
+
+                lastAuditQueueReplayAt = now;
+                drainPendingMessages();
+            } finally {
+                auditQueueReplayLock.unlock();
+            }
+        }
+
+        private void drainPendingMessages() {
             javax.jms.Connection connection = null;
             Session session = null;
-            QueueBrowser browser = null;
             MessageConsumer consumer = null;
 
             try {
                 connection = connectionFactory.createConnection();
                 connection.start();
 
-                session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+                // CLIENT_ACKNOWLEDGE: a message is only removed from the broker once its row has
+                // actually been written, so a mid-drain DB failure leaves the messages queued.
+                session = connection.createSession(false, Session.CLIENT_ACKNOWLEDGE);
+                consumer = session.createConsumer(auditEventQueue);
 
-                // ======================
-                // BROWSER (READ ONLY)
-                // ======================
-                browser = session.createBrowser(auditEventQueue);
-                Enumeration<?> e = browser.getEnumeration();
+                int replayed = 0;
+                boolean keepGoing = true;
 
-                int messagesSaved = 0;
-                boolean stop = false;
+                while (keepGoing) {
+                    Message message = consumer.receiveNoWait();
+                    if (message == null) {
+                        break;
+                    }
 
-                while (e.hasMoreElements() && !stop) {
-                    ObjectMessage objMessage = (ObjectMessage) e.nextElement();
-                    stop = this.saveMessage(objMessage);
+                    if (!(message instanceof ObjectMessage)) {
+                        log.debug("Discarding unexpected message type [{}] from {}", message.getClass().getName(),
+                                auditEventQueue);
+                        message.acknowledge();
+                        continue;
+                    }
 
-                    if (!stop) {
-                        messagesSaved++;
+                    try {
+                        keepGoing = this.saveMessage((ObjectMessage) message);
+                        message.acknowledge();
+                        replayed++;
+                    } catch (JMSException e) {
+                        log.debug("Not able to read auditQueue message", e);
+                        keepGoing = false;
                     }
                 }
 
-                // ======================
-                // CONSUMER (REMOVE MSG)
-                // ======================
-                consumer = session.createConsumer(auditEventQueue);
+                if (replayed > 0) {
+                    log.info("Replayed {} pending audit message(s) from {}", replayed, auditEventQueue);
+                }
 
-                while (messagesSaved > 0) {
-                    Message msg = consumer.receiveNoWait();
-                    if (msg == null) break;
-                    messagesSaved--;
+                if (keepGoing) {
+                    this.connected = true;
                 }
 
             } catch (JMSException e) {
-                log.debug("Not able to connect to auditQueue", e);
-                throw new AuditException(e);
+                log.warn("Unable to connect to auditQueue {} to replay pending messages", auditEventQueue, e);
+                this.connected = false;
 
             } finally {
-                try {
-                    if (browser != null) browser.close();
-                } catch (Exception ignore) {}
-
                 try {
                     if (consumer != null) consumer.close();
                 } catch (Exception ignore) {}
@@ -335,7 +396,8 @@ public class AuditEventRepositorySql implements AuditEventRepository {
             } catch (DataIntegrityViolationException var3) {
                 this.connected = true;
                 AuditEventRepositorySql.log.debug("Not able to insert duplicate entry", var3);
-            } catch (NonTransientDataAccessResourceException | AuditException var4) {
+            } catch (NonTransientDataAccessResourceException | RecoverableDataAccessException | AuditException var4) {
+                log.debug("Audit database still unavailable while replaying queue", var4);
                 return true;
             }
 

@@ -20,6 +20,9 @@ import java.util.List;
 
 public class AbstractVcipMessageSender {
     private static final Logger log = LoggerFactory.getLogger(AbstractXempMessageSender.class);
+    private static final int MAX_SEND_ATTEMPTS = 3;
+    private static final long SEND_RETRY_BACKOFF_MS = 250L;
+
     @Autowired
     protected JmsTemplate jmsTemplate;
     private final KryoSerializer serializer = KryoSerializer.newInstance();
@@ -42,19 +45,53 @@ public class AbstractVcipMessageSender {
             String businessMessageIdentifier = null;
             String messageClass = message.getClass().getSimpleName();
             String processingChannel = String.valueOf(message.getProcessingChannel());
-            jmsTemplate.send(getDestination(), session -> {
-                try {
-                    return createMessage(session, message,
-                            businessMessageIdentifier, messageClass);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            });
+            sendWithRetry(message, businessMessageIdentifier, messageClass);
             log.debug("Sending VCIP {}, businessMessageIdentifier={}, processingChannel={}", messageClass,
                     businessMessageIdentifier,processingChannel);
         } catch (Exception e) {
             log.error("Failed to send message", e);
         }
+    }
+
+    /**
+     * Bounded retry on transient socket/JMS failures - see
+     * {@link AbstractXempMessageSender#sendToJms(List)}.
+     */
+    private void sendWithRetry(VitoNffBaseMessage message,
+                               String businessMessageIdentifier,
+                               String messageClass) {
+        for (int attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
+            try {
+                jmsTemplate.send(getDestination(), session -> {
+                    try {
+                        return createMessage(session, message, businessMessageIdentifier, messageClass);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+                return;
+            } catch (Exception e) {
+                if (attempt == MAX_SEND_ATTEMPTS || !isRetryable(e)) {
+                    throw e;
+                }
+
+                log.warn("Failed to send VCIP {} to {} (attempt {}/{}): {}",
+                        messageClass, getDestination(), attempt, MAX_SEND_ATTEMPTS, e.getMessage());
+                AbstractXempMessageSender.sleepQuietly(SEND_RETRY_BACKOFF_MS * attempt);
+            }
+        }
+    }
+
+    private static boolean isRetryable(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            if (current instanceof javax.jms.JMSException
+                    || current instanceof java.io.IOException) {
+                return true;
+            }
+            current = current.getCause() == current ? null : current.getCause();
+        }
+        return false;
     }
 
     public String getDestination() {

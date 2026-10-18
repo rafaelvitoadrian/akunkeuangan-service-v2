@@ -19,6 +19,9 @@ import java.util.Map;
 
 public abstract class AbstractXempMessageSender {
     private static final Logger log = LoggerFactory.getLogger(AbstractXempMessageSender.class);
+    private static final int MAX_SEND_ATTEMPTS = 3;
+    private static final long SEND_RETRY_BACKOFF_MS = 250L;
+
     @Autowired
     protected JmsTemplate jmsTemplate;
     @Autowired
@@ -60,6 +63,27 @@ public abstract class AbstractXempMessageSender {
                 log.info("Sending Xemp {}, businessMessageIdentifier={}, processingChannel={}", messageClass,
                         businessMessageIdentifier,processingChannel);
 
+                sendWithRetry(xempMessage, businessMessageIdentifier, messageClass, processingChannel);
+            } catch (Exception e) {
+                log.error("Failed to send message", e);
+            }
+        }
+    }
+
+    /**
+     * Sends with a short bounded retry.
+     *
+     * <p>With async sends a broker/socket failure used to surface asynchronously and the message was
+     * silently lost. Sends are now synchronous, and a transient socket error (typically the broker
+     * being briefly unavailable during a reconnect) is retried a couple of times before giving up.
+     * The payload is re-encoded per attempt, so each attempt gets a fresh {@link BytesMessage}.
+     */
+    private void sendWithRetry(XempMessage xempMessage,
+                               String businessMessageIdentifier,
+                               String messageClass,
+                               String processingChannel) {
+        for (int attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
+            try {
                 jmsTemplate.send(getDestination(), session -> {
                     try {
                         return createMessage(session, xempMessage,
@@ -68,9 +92,36 @@ public abstract class AbstractXempMessageSender {
                         throw new RuntimeException(e);
                     }
                 });
+                return;
             } catch (Exception e) {
-                log.error("Failed to send message", e);
+                if (attempt == MAX_SEND_ATTEMPTS || !isRetryable(e)) {
+                    throw e;
+                }
+
+                log.warn("Failed to send Xemp {} to {} (attempt {}/{}): {}",
+                        messageClass, getDestination(), attempt, MAX_SEND_ATTEMPTS, e.getMessage());
+                sleepQuietly(SEND_RETRY_BACKOFF_MS * attempt);
             }
+        }
+    }
+
+    private static boolean isRetryable(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            if (current instanceof javax.jms.JMSException
+                    || current instanceof java.io.IOException) {
+                return true;
+            }
+            current = current.getCause() == current ? null : current.getCause();
+        }
+        return false;
+    }
+
+    static void sleepQuietly(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 

@@ -31,3 +31,35 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Runtime logs and JVM diagnostics ###
+logs/
+*.log
+*.log.*
+*.hprof
+hs_err_pid*
+replay_pid*
+
+### Local environment (commit examples only) ###
+!.env
+!.env.*
+!.env.example
+!.env.*.example
+application-local.properties
+application-local.yml
+application-local.yaml
+
+### Build caches and generated analysis ###
+/.m2/
+/graphify-out/
+*.class
+
+### Temporary and OS files ###
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
