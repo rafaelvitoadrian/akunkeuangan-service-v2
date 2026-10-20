@@ -1,18 +1,30 @@
 package com.vito.akunkeuangan.jpa.user;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.sun.istack.NotNull;
+import com.vito.akunkeuangan.common.util.JpaUtil;
+import com.vito.akunkeuangan.common.util.execption.AkunValidationException;
 import com.vito.akunkeuangan.jpa.akunkeuangan.AkunKeuanganPO;
+import com.vito.akunkeuangan.jpa.security.PermissionProfilePO;
+import com.vito.akunkeuangan.jpa.security.UserAccountPermissionProfilePO;
 import com.vito.akunkeuangan.jpa.system.EntityObject;
 import com.vito.akunkeuangan.jpa.system.ILifecycleEntity;
 import com.vito.akunkeuangan.jpa.system.LifecycleEntityPO;
 import com.vito.akunkeuangan.model.business.BusinessEntity;
 import com.vito.akunkeuangan.model.business.BusinessProperty;
 import com.vito.akunkeuangan.util.DateUtil;
+import lombok.Generated;
 
 import java.io.Serializable;
 import javax.persistence.*;
 import java.sql.Timestamp;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @BusinessEntity("User")
 @Entity(name = "User")
@@ -22,6 +34,7 @@ import java.sql.Timestamp;
         "null")
 @NamedQuery(name = UserPO.FIND_ALL_USER,query = "select u from User u where u.identMaster is null")
 @NamedQuery(name = UserPO.FIND_USER_BY_ID,query = "select u from User u where u.id=:id")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class UserPO extends LifecycleEntityPO<UserPO> {
     public static final String FIND_USER_BY_EMAIL = "user.findUserByEmail";
 
@@ -76,6 +89,17 @@ public class UserPO extends LifecycleEntityPO<UserPO> {
             nullable = false
     )
     private String salt;
+
+    @BusinessProperty
+    @OneToMany(
+            fetch = FetchType.LAZY,
+            cascade = {CascadeType.ALL},
+            orphanRemoval = true
+    )
+    @JoinColumn(
+            name = "IDENT_USERACCOUNT"
+    )
+    private Set<UserAccountPermissionProfilePO> userAccountPermissionProfileSet = new HashSet();
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private Timestamp createdDate;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
@@ -85,9 +109,63 @@ public class UserPO extends LifecycleEntityPO<UserPO> {
     private void init() {
         setCreatedDate(DateUtil.convertToSqlTimestamp(DateUtil.getTime()));
     }
+    public void setUserAccountPermissionProfileSet(Set<UserAccountPermissionProfilePO> permissionProfileSet) {
+        this.userAccountPermissionProfileSet = JpaUtil.persistentSetOf(this.userAccountPermissionProfileSet, permissionProfileSet);
+    }
 
+    @Transient
+    public Set<PermissionProfilePO> getPermissionProfileSet() {
+        return (Set)this.userAccountPermissionProfileSet.stream().map(UserAccountPermissionProfilePO::getPermissionProfile).collect(Collectors.toSet());
+    }
     public UserPO() {
 
+    }
+    public String getFullName() {
+        return "AKN/" + this.getUsername().toUpperCase();
+    }
+    public void setPermissionProfileSet(Set<PermissionProfilePO> newProfiles) {
+        Set<PermissionProfilePO> profilesToAssign = new HashSet<>(newProfiles);
+        Iterator<UserAccountPermissionProfilePO> assignments =
+                this.userAccountPermissionProfileSet.iterator();
+
+        while (assignments.hasNext()) {
+            UserAccountPermissionProfilePO assignment = assignments.next();
+            PermissionProfilePO current = assignment.getPermissionProfile();
+            PermissionProfilePO incoming = newProfiles.stream()
+                    .filter(profile -> profile == current
+                            || (current.getIdentPermissionProfile() > 0L
+                            && profile.getIdentPermissionProfile() == current.getIdentPermissionProfile()))
+                    .findFirst().orElse(null);
+            if (incoming == null) {
+                assignments.remove();
+            } else {
+                // Keep the assignment/collection identity for Hibernate, but use
+                // the incoming profile so lifecycle processing sees updated roles.
+                // Do not mutate the original profile shared with other revisions.
+                assignment.setPermissionProfile(incoming);
+                profilesToAssign.remove(incoming);
+            }
+        }
+
+        for (PermissionProfilePO profile : profilesToAssign) {
+            this.userAccountPermissionProfileSet.add(
+                    UserAccountPermissionProfilePO.builder()
+                            .userAccount(this)
+                            .permissionProfile(profile)
+                            .build());
+        }
+    }
+
+
+    public PermissionProfilePO[] getPermissionProfiles() {
+        PermissionProfilePO[] result = new PermissionProfilePO[this.userAccountPermissionProfileSet.size()];
+        this.getPermissionProfileSet().toArray(result);
+        return result;
+    }
+
+    @Generated
+    public Set<UserAccountPermissionProfilePO> getUserAccountPermissionProfileSet() {
+        return this.userAccountPermissionProfileSet;
     }
     public String getName() {
         return name;
@@ -158,6 +236,9 @@ public class UserPO extends LifecycleEntityPO<UserPO> {
         clone.setPassword(this.getPassword());
         clone.setPwdHash(this.getPwdHash());
         clone.setSalt(this.getSalt());
+        clone.setUserAccountPermissionProfileSet((Set)this.userAccountPermissionProfileSet.stream().map((s) -> {
+            return s.copyEntity(clone);
+        }).collect(Collectors.toSet()));
         return clone;
     }
 

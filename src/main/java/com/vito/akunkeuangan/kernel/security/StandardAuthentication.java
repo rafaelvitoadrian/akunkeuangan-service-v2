@@ -8,7 +8,7 @@ public class StandardAuthentication extends BaseAuthenticator {
 
     public UserPO authenticate(String userName, String password) {
         UserPO userAccount = SpringContext.getBean(UserPersister.class)
-                .fetchUserAccountByUserNameStakeholderAndPw(userName, password);
+                .fetchUserAccountByUserNameAndPw(userName, password);
         if (userAccount == null) {
             return null;
         } else {

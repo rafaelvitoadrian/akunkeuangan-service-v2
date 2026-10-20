@@ -1,6 +1,7 @@
 package com.vito.akunkeuangan.model.users;
 
 import com.vito.akunkeuangan.model.Base;
+import com.vito.akunkeuangan.model.security.PermissionProfile;
 import com.vito.akunkeuangan.model.system.IGetLifecycleEntity;
 import com.vito.akunkeuangan.model.system.LifecycleEntity;
 import lombok.Getter;
@@ -17,7 +18,13 @@ public class Users extends Base implements Comparable, IGetLifecycleEntity {
     private String password;
     private String salt;
     private LifecycleEntity lifecycleEntity = new LifecycleEntity();
+    private PermissionProfile[] permissionProfiles;
+    public Users(long id) {
+        super(id);
+    }
+    public Users() {
 
+    }
     public LifecycleEntity getLifecycleEntity() {
         return this.lifecycleEntity;
     }
@@ -26,4 +33,5 @@ public class Users extends Base implements Comparable, IGetLifecycleEntity {
     public int compareTo(@NotNull Object o) {
         return 0;
     }
+
 }

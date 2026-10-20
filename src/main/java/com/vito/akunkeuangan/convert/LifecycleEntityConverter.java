@@ -77,11 +77,11 @@ public class LifecycleEntityConverter {
                 lifecycleEntity.getActivationType().getTypeName()).add("Revision state",
                 lifecycleEntity.getRevisionState() != null ? lifecycleEntity.getRevisionState().getName() : "").addLocalDateTime("Effective from", lifecycleEntity.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", lifecycleEntity.getRevisionEffectiveTo(), true).add("Last update user", lifecycleEntity.getLastUpdateUser() != null ? lifecycleEntity.getLastUpdateUser().getName() : "").addLocalDateTime("Last update time", lifecycleEntity.getLastUpdateTime(), true);
     }
-//
+
     public EntityPropertiesSection toProperties(LifecycleEntityPO po) {
         return (new EntityPropertiesSection("Revision")).add("Activation type", po.getActivationType() != null ? po.getActivationType().getTypeName() : "").add("Revision state", po.getRevisionState() != null ? po.getRevisionState().getName() : "").addLocalDateTime("Effective from", po.getRevisionEffectiveFrom(), true).addLocalDateTime("Effective to", po.getRevisionEffectiveTo(), true).add("Last update user", this.resolveUserName(po.getLastUpdateUserIdent())).addLocalDateTime("Last update time", po.getLastUpdateTime(), true);
     }
-//
+
     private String resolveUserName(Long userAccountIdent) {
         try {
             if (userAccountIdent != null && userAccountIdent >= 1L) {

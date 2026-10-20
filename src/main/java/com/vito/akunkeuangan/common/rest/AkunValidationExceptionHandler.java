@@ -22,9 +22,6 @@ public class AkunValidationExceptionHandler {
         Map<String, String> error = new HashMap<>();
         error.put("response", exception.getMessage());
 
-//        return ResponseEntity
-//                .status(HttpStatus.UNAUTHORIZED)
-//                .body(error);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(error);

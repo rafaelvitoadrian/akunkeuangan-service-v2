@@ -1,6 +1,8 @@
 package com.vito.akunkeuangan.jpa;
 
+import com.vito.akunkeuangan.common.util.execption.AkunException;
 import com.vito.akunkeuangan.jpa.system.*;
+import com.vito.akunkeuangan.server.util.i18n.ErrorMessages;
 import lombok.Generated;
 import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
@@ -215,7 +217,7 @@ public abstract class JPALifecycleEntityPersister<P extends LifecycleEntityPO> e
             entityToDelete.setRevisionState(this.fetchRevisionState(6L));
             this.update(entityToDelete);
         } else {
-            throw new RuntimeException("lifecycle.not.allowed.to.delete.revision");
+            throw new AkunException(ErrorMessages.msg("lifecycle.not.allowed.to.delete.revision"));
         }
     }
 

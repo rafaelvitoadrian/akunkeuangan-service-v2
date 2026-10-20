@@ -1,0 +1,25 @@
+package com.vito.akunkeuangan.common;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.io.Serializable;
+
+public abstract class ValueObject<V> implements Serializable, ICopyableEntity<V> {
+    public ValueObject() {
+    }
+
+    public String toString() {
+        return ToStringBuilder.reflectionToString(this, ToStringStyle.SHORT_PREFIX_STYLE);
+    }
+
+    public int hashCode() {
+        return HashCodeBuilder.reflectionHashCode(this, new String[0]);
+    }
+
+    public boolean equals(Object obj) {
+        return EqualsBuilder.reflectionEquals(this, obj, new String[0]);
+    }
+}
