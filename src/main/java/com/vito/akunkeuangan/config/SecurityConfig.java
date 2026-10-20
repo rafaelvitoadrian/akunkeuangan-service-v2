@@ -36,10 +36,6 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf().disable()
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(new AntPathRequestMatcher("/swagger-ui.html"),
-                                new AntPathRequestMatcher("/swagger-ui/**"),
-                                new AntPathRequestMatcher("/v3/api-docs.yaml"),
-                                new AntPathRequestMatcher("/v3/api-docs/**")).permitAll()
                         .requestMatchers(new AntPathRequestMatcher("/api/v1/user/register"),
                                 new AntPathRequestMatcher("/api/v1/user/*"), new AntPathRequestMatcher("/api/v1/integration/*")).permitAll()
                         .anyRequest().authenticated()
