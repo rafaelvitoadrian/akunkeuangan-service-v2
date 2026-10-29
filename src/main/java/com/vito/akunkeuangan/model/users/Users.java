@@ -28,7 +28,10 @@ public class Users extends Base implements Comparable, IGetLifecycleEntity {
     public LifecycleEntity getLifecycleEntity() {
         return this.lifecycleEntity;
     }
-
+    @Override
+    public void setIdent(long ident) {
+        super.setIdent(ident);
+    }
     @Override
     public int compareTo(@NotNull Object o) {
         return 0;

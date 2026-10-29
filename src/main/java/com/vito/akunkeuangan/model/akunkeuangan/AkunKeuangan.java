@@ -1,8 +1,12 @@
 package com.vito.akunkeuangan.model.akunkeuangan;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+
 import com.vito.akunkeuangan.model.Base;
 import com.vito.akunkeuangan.model.system.IGetLifecycleEntity;
 import com.vito.akunkeuangan.model.system.LifecycleEntity;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
@@ -18,12 +22,22 @@ public class AkunKeuangan extends Base implements Comparable, IGetLifecycleEntit
     public LifecycleEntity getLifecycleEntity() {
         return this.lifecycleEntity;
     }
+    public AkunKeuangan(long ident) {
+        super(ident);
+    }
 
+    @Override
+    @JsonAlias("id")
+    public void setIdent(long ident) {
+        super.setIdent(ident);
+    }
     @Override
     public int compareTo(Object o) {
         return 0;
     }
+    public AkunKeuangan() {
 
+    }
     public Long getAccountType() {
         return accountType;
     }

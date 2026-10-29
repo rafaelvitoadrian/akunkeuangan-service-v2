@@ -21,7 +21,7 @@
 		<repository>
 			<id>nexus-public</id>
 			<name>Nexus Public</name>
-			<url>https://cryptic-uncouth-spotty.ngrok-free.dev/repository/maven-public/</url>
+			<url>https://nexus.rafaelvito.online/repository/maven-public/</url>
 		</repository>
 
 	</repositories>
@@ -31,13 +31,13 @@
 		<repository>
 			<id>nexus-releases</id>
 			<name>Nexus Releases</name>
-			<url>https://cryptic-uncouth-spotty.ngrok-free.dev/repository/maven-releases/</url>
+			<url>https://nexus.rafaelvito.online/repository/maven-releases/</url>
 		</repository>
 
 		<snapshotRepository>
 			<id>nexus-snapshots</id>
 			<name>Nexus Snapshots</name>
-			<url>https://cryptic-uncouth-spotty.ngrok-free.dev/repository/maven-snapshots/</url>
+			<url>https://nexus.rafaelvito.online/repository/maven-snapshots/</url>
 		</snapshotRepository>
 
 	</distributionManagement>

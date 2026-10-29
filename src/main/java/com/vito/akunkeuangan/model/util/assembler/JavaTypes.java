@@ -13,7 +13,7 @@ public class JavaTypes {
     private static Set<Class> types;
 
     public static boolean isJavaType(Class clazz) {
-        return types.contains(clazz);
+        return types.contains(clazz) || java.sql.Timestamp.class.equals(clazz);
     }
 
     @Generated

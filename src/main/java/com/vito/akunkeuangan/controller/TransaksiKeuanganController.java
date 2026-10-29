@@ -1,6 +1,10 @@
 package com.vito.akunkeuangan.controller;
 
+import com.vito.akunkeuangan.convert.transaksikeuangan.TransaksiKeuanganConverter;
 import com.vito.akunkeuangan.jpa.transaksikeuangan.TransaksiKeuanganPO;
+import com.vito.akunkeuangan.model.transaksikeuangan.TransaksiKeuangan;
+import com.vito.akunkeuangan.model.resolvers.BeanAssemblerFactory;
+import com.vito.akunkeuangan.model.util.assembler.IBeanAssembler;
 import com.vito.akunkeuangan.service.transaksikeuangan.TransaksiKeuanganService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,42 +20,45 @@ import java.util.Map;
 public class TransaksiKeuanganController {
     @Autowired
     private TransaksiKeuanganService transaksiKeuanganService;
-//    @GetMapping("/lists")
-//    public List<TransaksiKeuanganPO> getAllCategoryByAkun(@RequestParam("idAkun") Long idAkunKeuangan, Principal principal) {
-//        return transaksiKeuanganService.fetchTransaksiKeuanganByIdAkun(idAkunKeuangan, principal);
-//    }
+    @Autowired
+    private TransaksiKeuanganConverter transaksiKeuanganConverter;
+    @Autowired
+    private BeanAssemblerFactory beanAssemblerFactory;
 
     @GetMapping("/lists")
     public ResponseEntity<Map<String, Object>> getAllCategoryByAkun(@RequestParam("idAkun") Long idAkunKeuangan, Principal principal) {
+        List<TransaksiKeuanganPO> records = transaksiKeuanganService.fetchTransaksiKeuanganByIdAkun(idAkunKeuangan, principal);
+        TransaksiKeuangan[] data = new TransaksiKeuangan[records.size()];
+        IBeanAssembler assembler = beanAssemblerFactory.newInstance(4);
+        for (int i = 0; i < records.size(); i++) {
+            data[i] = (TransaksiKeuangan) assembler.assemble(records.get(i), 0);
+        }
         Map<String, Object> response = new HashMap<>();
-        response.put("IdAkun",idAkunKeuangan);
-        response.put("data", transaksiKeuanganService.fetchTransaksiKeuanganByIdAkun(idAkunKeuangan, principal));
-
+        response.put("IdAkun", idAkunKeuangan);
+        response.put("data", data);
         return ResponseEntity.ok(response);
     }
-//    @GetMapping("/detail")
-//    public TransaksiKeuanganPO getTransaksiByIdCategory(@RequestParam("idAkun") Long idAkunKeuangan,
-//                                              @RequestParam("idTk") Long idTk,Principal principal) {
-//        return transaksiKeuanganService.fetchTransaksiKeuanganByIdTransaksi(idAkunKeuangan, idTk,principal);
-//    }
 
     @GetMapping("/detail")
     public ResponseEntity<Map<String, Object>> getTransaksiByIdCategory(@RequestParam("idAkun") Long idAkunKeuangan,
-                                                        @RequestParam("idTk") Long idTk,Principal principal) {
+                                                                     @RequestParam("idTk") Long idTk, Principal principal) {
         Map<String, Object> response = new HashMap<>();
-        response.put("IdAkun",idAkunKeuangan);
-        response.put("data", transaksiKeuanganService.fetchTransaksiKeuanganByIdTransaksi(idAkunKeuangan, idTk,principal));
-
+        response.put("IdAkun", idAkunKeuangan);
+        response.put("data", toModel(transaksiKeuanganService.fetchTransaksiKeuanganByIdTransaksi(idAkunKeuangan, idTk, principal)));
         return ResponseEntity.ok(response);
     }
 
     @PostMapping
-    public TransaksiKeuanganPO createTransaksi(@RequestBody TransaksiKeuanganPO transaksiKeuanganPO,Principal principal) {
-        return transaksiKeuanganService.createTransaksi(transaksiKeuanganPO);
+    public TransaksiKeuangan createTransaksi(@RequestBody TransaksiKeuangan request, Principal principal) {
+        return toModel(transaksiKeuanganService.createTransaksi(transaksiKeuanganConverter.convert(request)));
     }
 
     @PutMapping
-    public TransaksiKeuanganPO updateTransaksi(@RequestBody TransaksiKeuanganPO transaksiKeuanganPO) {
-        return transaksiKeuanganService.updateTransaksi(transaksiKeuanganPO);
+    public TransaksiKeuangan updateTransaksi(@RequestBody TransaksiKeuangan request) {
+        return toModel(transaksiKeuanganService.updateTransaksi(transaksiKeuanganConverter.convert(request)));
+    }
+
+    private TransaksiKeuangan toModel(TransaksiKeuanganPO record) {
+        return (TransaksiKeuangan) beanAssemblerFactory.newInstance(4).assemble(record, 0);
     }
 }

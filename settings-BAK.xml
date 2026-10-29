@@ -1,0 +1,25 @@
+<settings>
+
+    <servers>
+
+        <server>
+            <id>public</id>
+            <username>admin</username>
+            <password>vpvnsr5twps3pqiayc5x3izvgq81nmtl</password>
+        </server>
+
+        <server>
+            <id>releases</id>
+            <username>admin</username>
+            <password>vpvnsr5twps3pqiayc5x3izvgq81nmtl</password>
+        </server>
+
+        <server>
+            <id>snapshots</id>
+            <username>admin</username>
+            <password>vpvnsr5twps3pqiayc5x3izvgq81nmtl</password>
+        </server>
+
+    </servers>
+
+</settings>

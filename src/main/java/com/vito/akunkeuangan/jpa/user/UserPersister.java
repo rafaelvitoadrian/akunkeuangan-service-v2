@@ -91,13 +91,13 @@ public class UserPersister extends JPALifecycleEntityPersister<UserPO> {
         return PasswordHelper.getPasswordHash(salt, password);
     }
 
-    @Transactional
-    public UserPO create(UserPO userPO) {
-        userPO.setSalt(this.getNewPasswordSalt());
-        userPO.setPwdHash(this.getPasswordHash(userPO.getSalt(), userPO.getPassword()));
-        userPO.setPassword(PasswordHashUtil.hashPassword("1234"));
-        return (UserPO) super.create(userPO);
-    }
+//    @Transactional
+//    public UserPO create(UserPO userPO) {
+//        userPO.setSalt(this.getNewPasswordSalt());
+//        userPO.setPwdHash(this.getPasswordHash(userPO.getSalt(), userPO.getPassword()));
+//        userPO.setPassword(PasswordHashUtil.hashPassword("1234"));
+//        return (UserPO) super.create(userPO);
+//    }
 
     @Transactional
     public UserPO createUsers(UserPO userPO) {
@@ -145,11 +145,11 @@ public class UserPersister extends JPALifecycleEntityPersister<UserPO> {
             if (!current.getPwdHash().equals(pwdHash)) {
                 userPO.setSalt(this.getNewPasswordSalt());
                 userPO.setPwdHash(this.getPasswordHash(userPO.getSalt(), userPO.getPassword()));
-                userPO.setPassword(PasswordHashUtil.hashPassword(current.getPassword()));
+//                userPO.setPassword(PasswordHashUtil.hashPassword(current.getPassword()));
             } else {
                 userPO.setSalt(salt);
                 userPO.setPwdHash(current.getPwdHash());
-                userPO.setPassword(PasswordHashUtil.hashPassword(current.getPassword()));
+//                userPO.setPassword(PasswordHashUtil.hashPassword(current.getPassword()));
             }
         } else {
             userPO.setPwdHash(current.getPwdHash());

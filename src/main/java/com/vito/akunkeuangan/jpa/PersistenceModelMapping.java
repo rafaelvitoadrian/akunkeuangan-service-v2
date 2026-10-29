@@ -1,7 +1,13 @@
 package com.vito.akunkeuangan.jpa;
 
+import com.vito.akunkeuangan.jpa.akunkeuangan.AkunKeuanganPO;
+import com.vito.akunkeuangan.jpa.cateogry.CategoryPO;
+import com.vito.akunkeuangan.jpa.transaksikeuangan.TransaksiKeuanganPO;
+import com.vito.akunkeuangan.model.category.Category;
+import com.vito.akunkeuangan.model.transaksikeuangan.TransaksiKeuangan;
 import com.vito.akunkeuangan.jpa.security.*;
 import com.vito.akunkeuangan.jpa.user.UserPO;
+import com.vito.akunkeuangan.model.akunkeuangan.AkunKeuangan;
 import com.vito.akunkeuangan.model.security.*;
 import com.vito.akunkeuangan.model.users.Users;
 import com.vito.akunkeuangan.model.util.assembler.BaseModelMapping;
@@ -28,6 +34,9 @@ public class PersistenceModelMapping extends BaseModelMapping {
         objectMap.put(FunctionPO.class.getName(), Function.class);
         objectMap.put(AuthLevelPO.class.getName(), AuthLevel.class);
         objectMap.put(AccessLevelPO.class.getName(), AccessLevel.class);
+        objectMap.put(AkunKeuanganPO.class.getName(), AkunKeuangan.class);
+        objectMap.put(CategoryPO.class.getName(), Category.class);
+        objectMap.put(TransaksiKeuanganPO.class.getName(), TransaksiKeuangan.class);
     }
 }
 

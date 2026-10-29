@@ -1,6 +1,7 @@
 package com.vito.akunkeuangan.jpa.akunkeuangan;
 
 import com.vito.akunkeuangan.jpa.JPALifecycleEntityPersister;
+import com.vito.akunkeuangan.jpa.user.UserPO;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,10 +39,11 @@ public class AkunKeuanganPersister extends JPALifecycleEntityPersister<AkunKeuan
         return (AkunKeuanganPO)this.findById(identkunKeuangan);
     }
 
-    public List<AkunKeuanganPO> fetchAkunKeuangans(String email) {
-        TypedQuery<AkunKeuanganPO> q  = this.createNamedQuery(AkunKeuanganPO.FIND_ALL_BY_EMAIL);
-        q.setParameter("email", email);
-        return q.getResultList();
+    public AkunKeuanganPO[] fetchAkunKeuangans(String email) {
+        TypedQuery<AkunKeuanganPO> query  = this.createNamedQuery(AkunKeuanganPO.FIND_ALL_BY_EMAIL);
+        query.setParameter("email", email);
+        List<AkunKeuanganPO> userAccounts = query.getResultList();
+        return (AkunKeuanganPO[]) userAccounts.toArray(new AkunKeuanganPO[0]);
     }
 
     public AkunKeuanganPO fetchAkunKeuangansByAccountIdentifiers(String accountNumber) {
