@@ -1,16 +1,25 @@
 <settings>
 
     <servers>
+
         <server>
-            <id>reposilite-releases</id>
+            <id>nexus-public</id>
             <username>admin</username>
-            <password>vpvnsr5twps3pqiayc5x3izvgq81nmtl</password>
+            <password>admin123</password>
         </server>
+
         <server>
-            <id>reposilite-snapshots</id>
+            <id>nexus-releases</id>
             <username>admin</username>
-            <password>vpvnsr5twps3pqiayc5x3izvgq81nmtl</password>
+            <password>admin123</password>
         </server>
+
+        <server>
+            <id>nexus-snapshots</id>
+            <username>admin</username>
+            <password>admin123</password>
+        </server>
+
     </servers>
 
 </settings>
